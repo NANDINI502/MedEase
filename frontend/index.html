@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f3f6f9" />
+    <meta name="description" content="See what each line of a medical report means in simple words." />
+    <title>MedEase</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/vendor/fonts/mukta-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="module" src="/js/main.js"></script>
+  </head>
+  <body data-view="start">
+    <header class="top">
+      <p class="brand">MedEase</p>
+      <div class="languages" role="group" data-i18n-label="language">
+        <button type="button" data-language="en" lang="en">English</button>
+        <button type="button" data-language="hi" lang="hi">हिन्दी</button>
+        <button type="button" data-language="hinglish" lang="hi-Latn">Hinglish</button>
+      </div>
+      <button type="button" class="button quiet" id="start-over" data-i18n="startOver" hidden></button>
+    </header>
+
+    <main>
+      <section id="start" class="page start-page" aria-labelledby="headline">
+        <div class="start-intro">
+          <p class="eyebrow">MedEase</p>
+          <h1 id="headline" data-i18n="headline" tabindex="-1"></h1>
+          <p class="lead" data-i18n="subhead"></p>
+          <div class="start-promise">
+            <span data-i18n="startStep1">01  Read the report</span>
+            <span data-i18n="startStep2">02  Understand the numbers</span>
+            <span data-i18n="startStep3">03  Prepare for your doctor</span>
+          </div>
+        </div>
+
+        <div class="start-workbench">
+          <div id="start-message" aria-live="polite"></div>
+
+          <div class="section-label">
+            <h2 data-i18n="trySample">Try a sample report</h2>
+            <span class="section-rule" aria-hidden="true"></span>
+          </div>
+          <ul class="samples" id="samples" aria-busy="true">
+            <li class="sample-empty">Loading sample reports…</li>
+          </ul>
+
+          <div class="section-label paste-label">
+            <h2><label for="paste" data-i18n="pasteLabel">Or paste your report text</label></h2>
+            <span class="section-rule" aria-hidden="true"></span>
+          </div>
+          <textarea id="paste" rows="7" spellcheck="false" data-i18n-placeholder="pastePlaceholder" placeholder="Paste the report here"></textarea>
+          <p class="notice" id="notice" data-i18n="notice">Demo only. Use a sample or made-up report, not a real one.</p>
+          <div class="actions">
+            <button type="button" class="button primary" id="explain" data-i18n="explain" aria-describedby="notice">Explain this report</button>
+            <button type="button" class="button" id="choose-file" data-i18n="chooseFile" aria-describedby="notice">Choose a file</button>
+            <button type="button" class="button phone-only" id="take-photo" data-i18n="takePhoto" aria-describedby="notice">Take a photo</button>
+          </div>
+          <p class="hint" data-i18n="fileHint">PDF, .txt, JPG or PNG. You can also drop a file on this page.</p>
+        </div>
+        <input type="file" id="file" accept=".pdf,.txt,.jpg,.jpeg,.png,application/pdf,text/plain,image/jpeg,image/png" hidden />
+        <input type="file" id="camera" accept="image/jpeg,image/png" capture="environment" hidden />
+      </section>
+
+      <section id="check" class="page wide" aria-labelledby="check-heading" hidden>
+        <h1 id="check-heading" data-i18n="checkHeading" tabindex="-1"></h1>
+        <p class="lead" data-i18n="checkSubhead"></p>
+        <div id="ocr-status" role="status">
+          <p id="ocr-status-text"></p>
+          <progress id="ocr-progress" max="1" value="0"></progress>
+        </div>
+        <div id="ocr-review" hidden>
+          <p class="notice" id="ocr-pages" hidden></p>
+          <div class="review">
+            <div class="scan">
+              <div class="zoom">
+                <button type="button" class="button" id="zoom-out" data-i18n="zoomOut"></button>
+                <button type="button" class="button" id="zoom-in" data-i18n="zoomIn"></button>
+              </div>
+              <div class="scan-frame" id="scan-frame" tabindex="0" data-i18n-label="yourImage"></div>
+            </div>
+            <div>
+              <p id="mark-count" role="status"></p>
+              <ol class="review-lines" id="review-lines"></ol>
+              <p class="notice" data-i18n="notice"></p>
+              <button type="button" class="button primary" id="confirm-text" data-i18n="confirmText"></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="parts" class="page" aria-labelledby="parts-heading" hidden>
+        <h1 id="parts-heading" data-i18n="partsHeading" tabindex="-1"></h1>
+        <p class="lead" data-i18n="partsSubhead"></p>
+        <ul class="samples" id="part-list"></ul>
+      </section>
+
+      <section id="workspace" hidden>
+        <aside class="report-pane" aria-labelledby="report-heading">
+          <h2 id="report-heading" data-i18n="originalReport"></h2>
+          <div class="report-scroll" id="report-scroll">
+            <ol class="report" id="report" lang="en"></ol>
+          </div>
+        </aside>
+
+        <div class="result-pane">
+          <h1 class="result-title" id="result-title" tabindex="-1"></h1>
+          <p class="status" id="status" role="status"></p>
+          <div id="problem"></div>
+          <div id="result" aria-live="polite"></div>
+        </div>
+
+        <aside class="ask" id="ask" aria-labelledby="ask-heading" hidden>
+          <div class="ask-head">
+            <h2 id="ask-heading" data-i18n="askHeading"></h2>
+            <button type="button" class="button quiet" id="ask-toggle" aria-expanded="false" aria-controls="ask-body"></button>
+          </div>
+          <div class="ask-body" id="ask-body">
+            <div class="suggestions" id="suggestions"></div>
+            <div class="thread" id="thread" aria-live="polite"></div>
+          </div>
+          <form id="ask-form">
+            <label for="question" class="visually-hidden" data-i18n="questionLabel"></label>
+            <input id="question" maxlength="500" autocomplete="off" data-i18n-placeholder="questionLabel" />
+            <button type="submit" class="button primary" data-i18n="ask"></button>
+          </form>
+        </aside>
+      </section>
+    </main>
+
+    <dialog id="sheet" class="sheet" aria-labelledby="sheet-heading">
+      <div class="sheet-head">
+        <h2 id="sheet-heading" data-i18n="originalReport"></h2>
+        <button type="button" class="button" id="sheet-close" data-i18n="close"></button>
+      </div>
+      <div class="report-scroll" id="sheet-scroll">
+        <ol class="report" id="sheet-report" lang="en"></ol>
+      </div>
+    </dialog>
+
+    <dialog id="code" class="modal" aria-labelledby="code-heading">
+      <form method="dialog" id="code-form">
+        <h2 id="code-heading" data-i18n="codeHeading"></h2>
+        <p data-i18n="codeHelp"></p>
+        <p class="error-text" id="code-error" data-i18n="codeWrong" hidden></p>
+        <label for="code-input" data-i18n="codeLabel"></label>
+        <input id="code-input" type="password" required autocomplete="off" />
+        <div class="actions">
+          <button type="submit" class="button primary" value="ok" data-i18n="continue"></button>
+          <button type="submit" class="button" value="cancel" data-i18n="cancel" formnovalidate></button>
+        </div>
+      </form>
+    </dialog>
+
+    <div id="print-sheet" aria-hidden="true"></div>
+    <noscript>MedEase needs JavaScript.</noscript>
+  </body>
+</html>

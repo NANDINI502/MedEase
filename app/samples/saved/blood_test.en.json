@@ -1,0 +1,269 @@
+{
+  "analysis": {
+    "is_medical_report": true,
+    "title": "Complete Blood Count and Iron Studies",
+    "key_points": [
+      {
+        "text": "Your red blood cells are smaller and paler than normal, which points to iron deficiency anaemia.",
+        "lines": [
+          18,
+          19
+        ]
+      },
+      {
+        "text": "Several blood test values are low, including haemoglobin, MCV, MCH, and ferritin, supporting the iron deficiency picture.",
+        "lines": [
+          6,
+          9,
+          10,
+          12,
+          15
+        ]
+      }
+    ],
+    "results": [
+      {
+        "name": "Haemoglobin",
+        "simple_name": "Haemoglobin",
+        "value": "10.2",
+        "unit": "g/dL",
+        "reference": "12.0 - 15.0",
+        "lab_flag": "L",
+        "what_it_measures": "amount of oxygen‑carrying protein in blood",
+        "lines": [
+          6
+        ]
+      },
+      {
+        "name": "RBC count",
+        "simple_name": "Red Blood Cell count",
+        "value": "4.4",
+        "unit": "million/uL",
+        "reference": "3.8 - 4.8",
+        "lab_flag": null,
+        "what_it_measures": "number of red blood cells",
+        "lines": [
+          7
+        ]
+      },
+      {
+        "name": "Haematocrit (PCV)",
+        "simple_name": "Haematocrit",
+        "value": "32",
+        "unit": "%",
+        "reference": "36 - 46",
+        "lab_flag": "L",
+        "what_it_measures": "percentage of blood volume occupied by red cells",
+        "lines": [
+          8
+        ]
+      },
+      {
+        "name": "MCV",
+        "simple_name": "Mean Corpuscular Volume",
+        "value": "72.7",
+        "unit": "fL",
+        "reference": "83 - 101",
+        "lab_flag": "L",
+        "what_it_measures": "average size of red blood cells",
+        "lines": [
+          9
+        ]
+      },
+      {
+        "name": "MCH",
+        "simple_name": "Mean Corpuscular Hemoglobin",
+        "value": "23.2",
+        "unit": "pg",
+        "reference": "27 - 32",
+        "lab_flag": "L",
+        "what_it_measures": "average amount of hemoglobin per red cell",
+        "lines": [
+          10
+        ]
+      },
+      {
+        "name": "MCHC",
+        "simple_name": "Mean Corpuscular Hemoglobin Concentration",
+        "value": "31.9",
+        "unit": "g/dL",
+        "reference": "31.5 - 34.5",
+        "lab_flag": null,
+        "what_it_measures": "average concentration of hemoglobin in red cells",
+        "lines": [
+          11
+        ]
+      },
+      {
+        "name": "RDW-CV",
+        "simple_name": "Red Cell Distribution Width",
+        "value": "16.8",
+        "unit": "%",
+        "reference": "11.6 - 14.0",
+        "lab_flag": "H",
+        "what_it_measures": "variation in red cell size",
+        "lines": [
+          12
+        ]
+      },
+      {
+        "name": "Total WBC count",
+        "simple_name": "White Blood Cell count",
+        "value": "7,200",
+        "unit": "/uL",
+        "reference": "4,000 - 10,000",
+        "lab_flag": null,
+        "what_it_measures": "number of white blood cells",
+        "lines": [
+          13
+        ]
+      },
+      {
+        "name": "Platelet count",
+        "simple_name": "Platelet count",
+        "value": "3,10,000",
+        "unit": "/uL",
+        "reference": "1,50,000 - 4,10,000",
+        "lab_flag": null,
+        "what_it_measures": "number of platelets for clotting",
+        "lines": [
+          14
+        ]
+      },
+      {
+        "name": "Serum ferritin",
+        "simple_name": "Ferritin",
+        "value": "8",
+        "unit": "ng/mL",
+        "reference": "13 - 150",
+        "lab_flag": "L",
+        "what_it_measures": "stored iron level",
+        "lines": [
+          15
+        ]
+      },
+      {
+        "name": "Vitamin B12",
+        "simple_name": "Vitamin B12",
+        "value": "412",
+        "unit": "pg/mL",
+        "reference": "197 - 771",
+        "lab_flag": null,
+        "what_it_measures": "level of vitamin B12",
+        "lines": [
+          16
+        ]
+      }
+    ],
+    "findings": [
+      {
+        "text": "Red cells are microcytic (small) and hypochromic (pale).",
+        "lines": [
+          18
+        ]
+      },
+      {
+        "text": "Findings are suggestive of iron deficiency anaemia.",
+        "lines": [
+          19
+        ]
+      }
+    ],
+    "words": [
+      {
+        "term": "microcytic",
+        "meaning": "red blood cells smaller than normal"
+      },
+      {
+        "term": "hypochromic",
+        "meaning": "red blood cells with reduced colour, indicating less hemoglobin"
+      },
+      {
+        "term": "ferritin",
+        "meaning": "protein that stores iron in the body"
+      },
+      {
+        "term": "anaemia",
+        "meaning": "low level of red blood cells or hemoglobin"
+      },
+      {
+        "term": "MCV",
+        "meaning": "average size of red blood cells"
+      },
+      {
+        "term": "MCH",
+        "meaning": "average amount of hemoglobin per red cell"
+      },
+      {
+        "term": "RDW-CV",
+        "meaning": "variation in size of red blood cells"
+      },
+      {
+        "term": "haematocrit",
+        "meaning": "percentage of blood made up of red cells"
+      }
+    ],
+    "doctor_questions": [
+      {
+        "text": "What could cause the low haemoglobin level of 10.2 g/dL?",
+        "lines": [
+          6
+        ]
+      },
+      {
+        "text": "How do the low MCV and MCH values relate to the red cell description?",
+        "lines": [
+          9,
+          10
+        ]
+      },
+      {
+        "text": "What does the high RDW-CV of 16.8% indicate about red cell size variation?",
+        "lines": [
+          12
+        ]
+      },
+      {
+        "text": "Why is the serum ferritin level of 8 ng/mL considered low?",
+        "lines": [
+          15
+        ]
+      },
+      {
+        "text": "What further clinical correlation is recommended for iron deficiency anaemia?",
+        "lines": [
+          19
+        ]
+      }
+    ],
+    "suggested_questions": [
+      "What is my haemoglobin value?",
+      "What does microcytic mean?",
+      "What does the report conclude about my condition?"
+    ]
+  },
+  "answers": {
+    "What is my haemoglobin value?": {
+      "status": "answered",
+      "text": "Your haemoglobin is 10.2 g/dL.",
+      "lines": [
+        6
+      ]
+    },
+    "What does microcytic mean?": {
+      "status": "word_meaning",
+      "text": "Microcytic means the red blood cells are smaller than normal.",
+      "lines": [
+        18
+      ]
+    },
+    "What does the report conclude about my condition?": {
+      "status": "needs_doctor",
+      "text": "The report says the findings are suggestive of iron deficiency anaemia and advises clinical correlation.",
+      "lines": [
+        19,
+        20
+      ]
+    }
+  }
+}

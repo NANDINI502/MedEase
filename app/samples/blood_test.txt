@@ -1,0 +1,20 @@
+SYNTHETIC REPORT - NOT A REAL PATIENT
+Demo Diagnostics, Pune
+Name: Asha Verma (fictional)   Age/Sex: 34 / F
+Complete Blood Count and Iron Studies
+Test   Result   Unit   Reference range   Flag
+Haemoglobin   10.2   g/dL   12.0 - 15.0   L
+RBC count   4.4   million/uL   3.8 - 4.8
+Haematocrit (PCV)   32   %   36 - 46   L
+MCV   72.7   fL   83 - 101   L
+MCH   23.2   pg   27 - 32   L
+MCHC   31.9   g/dL   31.5 - 34.5
+RDW-CV   16.8   %   11.6 - 14.0   H
+Total WBC count   7,200   /uL   4,000 - 10,000
+Platelet count   3,10,000   /uL   1,50,000 - 4,10,000
+Serum ferritin   8   ng/mL   13 - 150   L
+Vitamin B12   412   pg/mL   197 - 771
+Comment:
+Red cells are microcytic and hypochromic.
+Findings are suggestive of iron deficiency anaemia.
+Clinical correlation is advised.

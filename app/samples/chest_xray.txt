@@ -1,0 +1,14 @@
+SYNTHETIC REPORT - NOT A REAL PATIENT
+Demo Imaging Centre, Lucknow
+Name: Ravi Menon (fictional)   Age/Sex: 58 / M
+Examination: X-ray chest, PA view
+Clinical history: Cough for 2 weeks.
+Findings:
+No focal consolidation, pleural effusion or pneumothorax is seen.
+A 4 mm calcified nodule is seen in the right upper zone.
+Heart size is within normal limits.
+Mild degenerative changes are seen in the thoracic spine.
+Impression:
+No acute cardiopulmonary abnormality.
+Calcified nodule in the right upper zone, likely an old healed granuloma, benign in appearance.
+Comparison with previous films is suggested, if available.

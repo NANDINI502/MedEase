@@ -1,0 +1,29 @@
+[project]
+name = "medease"
+version = "1.0.0"
+description = "Explains a medical report line by line"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi>=0.168,<0.169",
+    "pydantic>=2.11",
+    "openai>=2",
+    "pypdf>=6",
+    "cryptography>=44",
+    "python-multipart>=0.0.20",
+    "python-dotenv>=1",
+]
+
+[dependency-groups]
+dev = [
+    "uvicorn>=0.34",
+    "pytest>=8",
+    "httpx>=0.28",
+    "pytest-playwright>=0.7",
+    "reportlab>=4",
+    "pillow>=11",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"

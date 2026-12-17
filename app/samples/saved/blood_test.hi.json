@@ -1,0 +1,239 @@
+{
+  "analysis": {
+    "is_medical_report": true,
+    "title": "Complete Blood Count and Iron Studies",
+    "key_points": [
+      {
+        "text": "आपके लाल रक्त कोशिकाएँ छोटे आकार की (microcytic) और कम रंग की (hypochromic) हैं, जो आयरन की कमी से एनीमिया का संकेत देती हैं।",
+        "lines": [
+          18,
+          19
+        ]
+      },
+      {
+        "text": "डॉक्टर से मिलकर इस परिणाम की आगे की पुष्टि और कारणों की जाँच कराएँ।",
+        "lines": [
+          20
+        ]
+      }
+    ],
+    "results": [
+      {
+        "name": "Haemoglobin",
+        "simple_name": "Haemoglobin",
+        "value": "10.2",
+        "unit": "g/dL",
+        "reference": "12.0 - 15.0",
+        "lab_flag": "L",
+        "what_it_measures": "यह रक्त में हीमोग्लोबिन की मात्रा बताता है।",
+        "lines": [
+          6
+        ]
+      },
+      {
+        "name": "RBC count",
+        "simple_name": "RBC count",
+        "value": "4.4",
+        "unit": "million/uL",
+        "reference": "3.8 - 4.8",
+        "lab_flag": null,
+        "what_it_measures": "यह रक्त में लाल रक्त कोशिकाओं (RBC) की संख्या बताता है।",
+        "lines": [
+          7
+        ]
+      },
+      {
+        "name": "Haematocrit (PCV)",
+        "simple_name": "Haematocrit (PCV)",
+        "value": "32",
+        "unit": "%",
+        "reference": "36 - 46",
+        "lab_flag": "L",
+        "what_it_measures": "यह रक्त में लाल कोशिकाओं का प्रतिशत (PCV) बताता है।",
+        "lines": [
+          8
+        ]
+      },
+      {
+        "name": "MCV",
+        "simple_name": "MCV",
+        "value": "72.7",
+        "unit": "fL",
+        "reference": "83 - 101",
+        "lab_flag": "L",
+        "what_it_measures": "यह प्रत्येक लाल रक्त कोशिका का औसत आयतन बताता है।",
+        "lines": [
+          9
+        ]
+      },
+      {
+        "name": "MCH",
+        "simple_name": "MCH",
+        "value": "23.2",
+        "unit": "pg",
+        "reference": "27 - 32",
+        "lab_flag": "L",
+        "what_it_measures": "यह प्रत्येक लाल रक्त कोशिका में हीमोग्लोबिन की औसत मात्रा बताता है।",
+        "lines": [
+          10
+        ]
+      },
+      {
+        "name": "MCHC",
+        "simple_name": "MCHC",
+        "value": "31.9",
+        "unit": "g/dL",
+        "reference": "31.5 - 34.5",
+        "lab_flag": null,
+        "what_it_measures": "यह रक्त में हीमोग्लोबिन की सांद्रता (MCHC) बताता है।",
+        "lines": [
+          11
+        ]
+      },
+      {
+        "name": "RDW-CV",
+        "simple_name": "RDW-CV",
+        "value": "16.8",
+        "unit": "%",
+        "reference": "11.6 - 14.0",
+        "lab_flag": "H",
+        "what_it_measures": "यह लाल रक्त कोशिकाओं के आकार में विविधता (RDW) बताता है।",
+        "lines": [
+          12
+        ]
+      },
+      {
+        "name": "Total WBC count",
+        "simple_name": "Total WBC count",
+        "value": "7,200",
+        "unit": "/uL",
+        "reference": "4,000 - 10,000",
+        "lab_flag": null,
+        "what_it_measures": "यह रक्त में श्वेत रक्त कोशिकाओं (WBC) की कुल संख्या बताता है।",
+        "lines": [
+          13
+        ]
+      },
+      {
+        "name": "Platelet count",
+        "simple_name": "Platelet count",
+        "value": "3,10,000",
+        "unit": "/uL",
+        "reference": "1,50,000 - 4,10,000",
+        "lab_flag": null,
+        "what_it_measures": "यह रक्त में प्लेटलेट्स की संख्या बताता है।",
+        "lines": [
+          14
+        ]
+      },
+      {
+        "name": "Serum ferritin",
+        "simple_name": "Serum ferritin",
+        "value": "8",
+        "unit": "ng/mL",
+        "reference": "13 - 150",
+        "lab_flag": "L",
+        "what_it_measures": "यह शरीर में आयरन भंडारण (फेरिटिन) की मात्रा बताता है।",
+        "lines": [
+          15
+        ]
+      },
+      {
+        "name": "Vitamin B12",
+        "simple_name": "Vitamin B12",
+        "value": "412",
+        "unit": "pg/mL",
+        "reference": "197 - 771",
+        "lab_flag": null,
+        "what_it_measures": "यह रक्त में विटामिन B12 की मात्रा बताता है।",
+        "lines": [
+          16
+        ]
+      }
+    ],
+    "findings": [],
+    "words": [
+      {
+        "term": "microcytic",
+        "meaning": "छोटी आकार की लाल रक्त कोशिकाएँ"
+      },
+      {
+        "term": "hypochromic",
+        "meaning": "कम रंग (हीमोग्लोबिन) वाली लाल रक्त कोशिकाएँ"
+      },
+      {
+        "term": "ferritin",
+        "meaning": "शरीर में आयरन भंडारण का संकेतक"
+      },
+      {
+        "term": "anaemia",
+        "meaning": "रक्त में हीमोग्लोबिन की कमी"
+      },
+      {
+        "term": "RDW-CV",
+        "meaning": "लाल रक्त कोशिकाओं के आकार में विविधता का प्रतिशत"
+      },
+      {
+        "term": "MCV",
+        "meaning": "प्रति लाल कोशिका औसत आयतन"
+      },
+      {
+        "term": "MCH",
+        "meaning": "प्रति लाल कोशिका हीमोग्लोबिन की औसत मात्रा"
+      },
+      {
+        "term": "Platelet",
+        "meaning": "रक्त के थक्के बनाने वाली कोशिकाएँ"
+      }
+    ],
+    "doctor_questions": [
+      {
+        "text": "क्या हीमोग्लोबिन और हेमा‍टोक्रीट दोनों कम हैं?",
+        "lines": [
+          6,
+          8
+        ]
+      },
+      {
+        "text": "RDW‑CV का उच्च मान क्या दर्शाता है?",
+        "lines": [
+          12
+        ]
+      },
+      {
+        "text": "फेरिटिन का कम स्तर आयरन की कमी से कैसे जुड़ा है?",
+        "lines": [
+          15
+        ]
+      }
+    ],
+    "suggested_questions": [
+      "हेमा‍टोक्रीट का मान क्या है?",
+      "फेरिटिन का परिणाम क्या है?",
+      "रिपोर्ट में क्या कहा गया है कि एनीमिया का कारण क्या है?"
+    ]
+  },
+  "answers": {
+    "हेमा‍टोक्रीट का मान क्या है?": {
+      "status": "answered",
+      "text": "हेमा‍टोक्रीट का मान 32 % है।",
+      "lines": [
+        8
+      ]
+    },
+    "फेरिटिन का परिणाम क्या है?": {
+      "status": "answered",
+      "text": "फेरिटिन का परिणाम 8 ng/mL है।",
+      "lines": [
+        15
+      ]
+    },
+    "रिपोर्ट में क्या कहा गया है कि एनीमिया का कारण क्या है?": {
+      "status": "answered",
+      "text": "रिपोर्ट में लिखा है कि एनीमिया का कारण आयरन की कमी (iron deficiency) है।",
+      "lines": [
+        19
+      ]
+    }
+  }
+}

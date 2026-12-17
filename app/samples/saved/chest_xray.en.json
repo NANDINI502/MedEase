@@ -1,0 +1,142 @@
+{
+  "analysis": {
+    "is_medical_report": true,
+    "title": "Chest X‑ray Report",
+    "key_points": [
+      {
+        "text": "The X‑ray does not show any new heart or lung problem.",
+        "lines": [
+          12,
+          13
+        ]
+      },
+      {
+        "text": "A small 4 mm calcified spot in the right upper lung looks like an old healed granuloma and is described as benign.",
+        "lines": [
+          13
+        ]
+      },
+      {
+        "text": "There is no sign of pneumonia, fluid around the lungs, or collapsed lung.",
+        "lines": [
+          7
+        ]
+      }
+    ],
+    "results": [],
+    "findings": [
+      {
+        "text": "No focal consolidation, pleural effusion or pneumothorax is seen.",
+        "lines": [
+          7
+        ]
+      },
+      {
+        "text": "A 4 mm calcified nodule is seen in the right upper zone.",
+        "lines": [
+          8
+        ]
+      },
+      {
+        "text": "Heart size is within normal limits.",
+        "lines": [
+          9
+        ]
+      },
+      {
+        "text": "Mild degenerative changes are seen in the thoracic spine.",
+        "lines": [
+          10
+        ]
+      }
+    ],
+    "words": [
+      {
+        "term": "calcified nodule",
+        "meaning": "a small, hardened spot that contains calcium, often indicating an old scar or healed infection."
+      },
+      {
+        "term": "granuloma",
+        "meaning": "a tiny collection of immune cells that forms around a past infection, leaving a small scar."
+      },
+      {
+        "term": "pleural effusion",
+        "meaning": "fluid accumulation in the space surrounding the lungs."
+      },
+      {
+        "term": "pneumothorax",
+        "meaning": "air in the chest cavity that can cause the lung to collapse."
+      },
+      {
+        "term": "consolidation",
+        "meaning": "area of lung tissue filled with fluid or cells, often seen in pneumonia."
+      },
+      {
+        "term": "degenerative changes",
+        "meaning": "wear‑and‑tear alterations in the spine that happen with age."
+      },
+      {
+        "term": "benign",
+        "meaning": "not cancerous; usually harmless."
+      },
+      {
+        "term": "granuloma",
+        "meaning": "a small, organized collection of immune cells formed after an infection heals."
+      }
+    ],
+    "doctor_questions": [
+      {
+        "text": "What is the likely cause of the 4 mm calcified nodule?",
+        "lines": [
+          8,
+          13
+        ]
+      },
+      {
+        "text": "Are there any signs of infection such as consolidation on this X‑ray?",
+        "lines": [
+          7
+        ]
+      },
+      {
+        "text": "Is the heart size within normal limits?",
+        "lines": [
+          9
+        ]
+      },
+      {
+        "text": "What do the mild degenerative changes in the thoracic spine indicate?",
+        "lines": [
+          10
+        ]
+      },
+      {
+        "text": "Is a comparison with previous films recommended?",
+        "lines": [
+          14
+        ]
+      }
+    ],
+    "suggested_questions": [
+      "What does the calcified nodule look like?",
+      "Is there any fluid around the lungs?",
+      "What does benign mean in this report?"
+    ]
+  },
+  "answers": {
+    "What does the calcified nodule look like?": {
+      "status": "answered",
+      "text": "The calcified nodule looks benign in appearance.",
+      "lines": [
+        13
+      ]
+    },
+    "Is there any fluid around the lungs?": {
+      "status": "answered",
+      "text": "No fluid around the lungs is seen.",
+      "lines": [
+        7
+      ]
+    }
+  }
+}

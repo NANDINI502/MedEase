@@ -1,0 +1,261 @@
+{
+  "analysis": {
+    "is_medical_report": true,
+    "title": "Fasting Metabolic, Lipid and Thyroid Panel",
+    "key_points": [
+      {
+        "text": "आपके कई परिणाम सामान्य सीमा से ऊपर हैं, जैसे फास्टिंग ग्लूकोज, HbA1c, कुल कोलेस्ट्रॉल, LDL और ट्राइग्लिसराइड्स.",
+        "lines": [
+          6,
+          7,
+          8,
+          9,
+          11,
+          14
+        ]
+      },
+      {
+        "text": "HbA1c 6.1 % प्री‑डायबिटीज़ रेंज (5.7‑6.4 %) में आता है.",
+        "lines": [
+          7,
+          17
+        ]
+      },
+      {
+        "text": "विटामिन D स्तर 18 ng/mL है, जो कम (30‑100 ng/mL) माना जाता है.",
+        "lines": [
+          14
+        ]
+      },
+      {
+        "text": "TSH, क्रीएटिनिन और hs‑CRP आपके रिपोर्ट में सामान्य सीमा में हैं.",
+        "lines": [
+          12,
+          13,
+          15
+        ]
+      }
+    ],
+    "results": [
+      {
+        "name": "Fasting glucose",
+        "simple_name": "Fasting glucose",
+        "value": "118",
+        "unit": "mg/dL",
+        "reference": "70 - 99",
+        "lab_flag": "H",
+        "what_it_measures": "रक्त में खाली पेट की शर्करा की मात्रा",
+        "lines": [
+          6
+        ]
+      },
+      {
+        "name": "HbA1c",
+        "simple_name": "HbA1c",
+        "value": "6.1",
+        "unit": "%",
+        "reference": "< 5.7",
+        "lab_flag": "H",
+        "what_it_measures": "पिछले 2‑3 महीनों की औसत रक्त शर्करा",
+        "lines": [
+          7
+        ]
+      },
+      {
+        "name": "Total cholesterol",
+        "simple_name": "Total cholesterol",
+        "value": "214",
+        "unit": "mg/dL",
+        "reference": "< 200",
+        "lab_flag": "H",
+        "what_it_measures": "रक्त में कुल कोलेस्ट्रॉल की मात्रा",
+        "lines": [
+          8
+        ]
+      },
+      {
+        "name": "LDL cholesterol",
+        "simple_name": "LDL cholesterol",
+        "value": "138",
+        "unit": "mg/dL",
+        "reference": "< 100",
+        "lab_flag": "H",
+        "what_it_measures": "खराब (लो‑डेंसिटी) कोलेस्ट्रॉल की मात्रा",
+        "lines": [
+          9
+        ]
+      },
+      {
+        "name": "HDL cholesterol",
+        "simple_name": "HDL cholesterol",
+        "value": "44",
+        "unit": "mg/dL",
+        "reference": "> 40",
+        "lab_flag": null,
+        "what_it_measures": "अच्छा (हाई‑डेंसिटी) कोलेस्ट्रॉल की मात्रा",
+        "lines": [
+          10
+        ]
+      },
+      {
+        "name": "Triglycerides",
+        "simple_name": "Triglycerides",
+        "value": "160",
+        "unit": "mg/dL",
+        "reference": "< 150",
+        "lab_flag": "H",
+        "what_it_measures": "रक्त में ट्राइग्लिसराइड्स की मात्रा",
+        "lines": [
+          11
+        ]
+      },
+      {
+        "name": "TSH",
+        "simple_name": "TSH",
+        "value": "2.8",
+        "unit": "uIU/mL",
+        "reference": "0.4 - 4.0",
+        "lab_flag": null,
+        "what_it_measures": "थायरॉयड‑उत्तेजक हार्मोन, थायरॉयड कार्य का संकेतक",
+        "lines": [
+          12
+        ]
+      },
+      {
+        "name": "Serum creatinine",
+        "simple_name": "Serum creatinine",
+        "value": "0.9",
+        "unit": "mg/dL",
+        "reference": "0.7 - 1.3",
+        "lab_flag": null,
+        "what_it_measures": "किडनी की कार्यक्षमता का संकेतक",
+        "lines": [
+          13
+        ]
+      },
+      {
+        "name": "Vitamin D (25-OH)",
+        "simple_name": "Vitamin D (25-OH)",
+        "value": "18",
+        "unit": "ng/mL",
+        "reference": "30 - 100",
+        "lab_flag": null,
+        "what_it_measures": "विटामिन D की स्थिति, हड्डी स्वास्थ्य से जुड़ी",
+        "lines": [
+          14
+        ]
+      },
+      {
+        "name": "hs-CRP",
+        "simple_name": "hs-CRP",
+        "value": "1.4",
+        "unit": "mg/L",
+        "reference": null,
+        "lab_flag": null,
+        "what_it_measures": "सिरोसाइटिक प्रोटीन‑C‑रिएक्टिव, सूजन का संकेतक",
+        "lines": [
+          15
+        ]
+      }
+    ],
+    "findings": [],
+    "words": [
+      {
+        "term": "HbA1c",
+        "meaning": "पिछले कुछ महीनों की औसत रक्त शर्करा का माप"
+      },
+      {
+        "term": "LDL",
+        "meaning": "खराब कोलेस्ट्रॉल, हृदय रोग के जोखिम को बढ़ाता है"
+      },
+      {
+        "term": "HDL",
+        "meaning": "अच्छा कोलेस्ट्रॉल, हृदय को सुरक्षा देता है"
+      },
+      {
+        "term": "Triglycerides",
+        "meaning": "रक्त में वसा, उच्च स्तर से हृदय जोखिम बढ़ता है"
+      },
+      {
+        "term": "TSH",
+        "meaning": "थायरॉयड‑उत्तेजक हार्मोन, थायरॉयड कार्य को नियंत्रित करता है"
+      },
+      {
+        "term": "hs-CRP",
+        "meaning": "उच्च संवेदनशील C‑रिएक्टिव प्रोटीन, सूजन का संकेत"
+      },
+      {
+        "term": "Prediabetes",
+        "meaning": "डायबिटीज़ से पहले की स्थिति, रक्त शर्करा थोड़ा बढ़ा हुआ"
+      },
+      {
+        "term": "Vitamin D",
+        "meaning": "हड्डी और इम्यून सिस्टम के लिए आवश्यक विटामिन"
+      }
+    ],
+    "doctor_questions": [
+      {
+        "text": "क्या फास्टिंग ग्लूकोज 118 mg/dL का स्तर आपके लिए चिंता का कारण है?",
+        "lines": [
+          6
+        ]
+      },
+      {
+        "text": "HbA1c 6.1 % के साथ प्री‑डायबिटीज़ की संभावना को आप कैसे समझते हैं?",
+        "lines": [
+          7,
+          17
+        ]
+      },
+      {
+        "text": "विटामिन D 18 ng/mL के कम स्तर के बारे में आपका क्या विचार है?",
+        "lines": [
+          14
+        ]
+      },
+      {
+        "text": "उच्च कोलेस्ट्रॉल और ट्राइग्लिसराइड्स के प्रबंधन के लिए आप कौन से कदम सुझाते हैं?",
+        "lines": [
+          8,
+          9,
+          11
+        ]
+      },
+      {
+        "text": "TSH 2.8 uIU/mL के परिणाम को आप सामान्य मानते हैं?",
+        "lines": [
+          12
+        ]
+      }
+    ],
+    "suggested_questions": [
+      "फास्टिंग ग्लूकोज का मान क्या है?",
+      "HbA1c किस रेंज में है?",
+      "विटामिन D का स्तर कम क्यों कहा गया?"
+    ]
+  },
+  "answers": {
+    "फास्टिंग ग्लूकोज का मान क्या है?": {
+      "status": "answered",
+      "text": "फास्टिंग ग्लूकोज का मान 118 mg/dL है।",
+      "lines": [
+        6
+      ]
+    },
+    "HbA1c किस रेंज में है?": {
+      "status": "answered",
+      "text": "HbA1c 6.1 % है, जो 5.7‑6.4 % के प्रीडायबिटीज़ रेंज में आता है।",
+      "lines": [
+        7,
+        17
+      ]
+    },
+    "विटामिन D का स्तर कम क्यों कहा गया?": {
+      "status": "answered",
+      "text": "विटामिन D (25‑OH) का स्तर 18 ng/mL है, जो रिपोर्ट में दिए गए 30‑100 ng/mL के रेफ़रेंस रेंज से नीचे है, इसलिए इसे कम कहा गया है।",
+      "lines": [
+        14
+      ]
+    }
+  }
+}
