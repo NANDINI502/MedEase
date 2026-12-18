@@ -3,13 +3,13 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#f3dcd2" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#1d1020" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#3d6661" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1f3a37" media="(prefers-color-scheme: dark)" />
     <meta name="description" content="See what each line of a medical report means in simple words." />
     <title>MedEase</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="preload" href="/vendor/fonts/instrument-serif-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/vendor/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/vendor/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/styles.css" />
     <script type="module" src="/js/main.js"></script>
   </head>
@@ -17,32 +17,55 @@
     <header class="top">
       <div class="wrap top-row">
         <p class="brand">
-          <svg class="ecg" viewBox="0 0 45 24" width="45" height="24" aria-hidden="true">
-            <path d="M1 12h10l3-7 5 14 4-10 3 3h17" pathLength="90" />
-          </svg>
+          <span class="cap" aria-hidden="true"><i></i><i></i></span>
           medease
         </p>
         <p class="meta wide-only"><span class="patient"></span><span class="pill mode"></span></p>
-        <div class="languages" role="group" data-i18n-label="language">
-          <button type="button" data-language="en" lang="en" aria-label="English">EN</button>
-          <button type="button" data-language="hi" lang="hi" aria-label="हिन्दी">हिं</button>
-          <button type="button" data-language="hinglish" lang="hi-Latn" aria-label="Hinglish">Hing</button>
-        </div>
+        <select id="language" class="language" data-i18n-label="language" autocomplete="off">
+          <option value="en" lang="en">English</option>
+          <option value="hi" lang="hi">हिन्दी</option>
+          <option value="hinglish" lang="hi-Latn">Hinglish</option>
+          <option value="mr" lang="mr">मराठी</option>
+          <option value="ta" lang="ta">தமிழ்</option>
+          <option value="bn" lang="bn">বাংলা</option>
+        </select>
       </div>
     </header>
 
     <main>
       <section id="workspace">
-        <div class="wrap">
-          <div class="hero">
-            <h1 id="headline" tabindex="-1">
-              <span data-i18n="heroStart"></span>
-              <em><span data-i18n="heroIn"></span> <span class="scribble"><span data-i18n="heroPlain"></span><svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9C28 3 47 12 72 7s44-4 66 0 40 3 59-3" pathLength="90" /></svg></span></em><span data-i18n="heroEnd"></span>
-            </h1>
-            <p class="lead" data-i18n="heroLine"></p>
-            <p class="meta narrow-only"><span class="patient"></span><span class="pill mode"></span></p>
+        <div class="hero">
+          <div class="wrap hero-grid">
+            <div>
+              <h1 id="headline" tabindex="-1">
+                <span data-i18n="heroStart"></span>
+                <span class="written" data-i18n="heroDoctor"></span>
+                <span data-i18n="heroEnd"></span>
+              </h1>
+              <p class="lede" id="lede"></p>
+              <ul class="legend" id="legend" data-i18n-label="colourKey">
+                <li class="high" data-i18n="chip_high"></li>
+                <li class="low" data-i18n="chip_low"></li>
+                <li class="in" data-i18n="chip_in"></li>
+              </ul>
+              <p class="meta narrow-only"><span class="patient"></span><span class="pill mode"></span></p>
+            </div>
+            <div class="monitor" role="group" data-i18n-label="reportMonitor">
+              <div class="screen">
+                <p class="monitor-top"><span class="live" data-i18n="reportMonitor"></span><span id="monitor-name"></span></p>
+                <div class="trace" aria-hidden="true">
+                  <svg viewBox="0 0 800 96" preserveAspectRatio="none">
+                    <path d="M0 60H60l8-6 8 6H110l6 10 8-58 9 70 7-22H190l10-12 12 12H400M400 60H460l8-6 8 6H510l6 10 8-58 9 70 7-22H590l10-12 12 12H800" />
+                  </svg>
+                </div>
+                <div class="reads" id="reads"></div>
+              </div>
+              <p class="monitor-foot"><span id="monitor-date"></span><span><span data-i18n="wardView"></span><span class="knob"></span><span class="knob"></span></span></p>
+            </div>
           </div>
+        </div>
 
+        <div class="wrap">
           <div class="columns">
             <div class="left">
               <section class="sheet" id="sheet" aria-labelledby="report-heading">
@@ -53,30 +76,41 @@
                 <div class="sheet-scroll" id="sheet-scroll" tabindex="0" role="region" aria-labelledby="report-heading">
                   <ol class="report" id="report" lang="en"></ol>
                 </div>
-                <textarea id="paste" spellcheck="false" lang="en" data-i18n-label="pastePlaceholder" data-i18n-placeholder="pastePlaceholder" aria-describedby="notice" hidden></textarea>
-                <div class="scan-band" aria-hidden="true"></div>
+                <textarea id="paste" class="ruled" spellcheck="false" lang="en" data-i18n-label="pastePlaceholder" data-i18n-placeholder="pastePlaceholder" aria-describedby="notice" hidden></textarea>
+                <div class="sweep" aria-hidden="true">
+                  <svg viewBox="0 0 600 120" preserveAspectRatio="none">
+                    <path d="M0 70H80l10-8 10 8H150l8 14 10-74 12 90 9-30H260l14-16 16 16H360l10-8 10 8H420l8 14 10-74 12 90 9-30H530l14-16 16 16H600" />
+                  </svg>
+                </div>
               </section>
 
-              <div id="start-message" aria-live="polite"></div>
-              <button type="button" class="button" id="use-own" data-i18n="useOwn"></button>
-              <div id="compose" hidden>
-                <p class="notice" id="notice" data-i18n="notice"></p>
-                <div class="actions">
-                  <button type="button" class="button primary" id="explain" data-i18n="explain"></button>
-                  <button type="button" class="link" id="choose-file" data-i18n="upload"></button>
-                  <button type="button" class="link phone-only" id="take-photo" data-i18n="takePhoto"></button>
+              <div class="below-sheet">
+                <div class="actions" id="rest">
+                  <button type="button" class="button" id="write" data-i18n="useOwn"></button>
+                  <button type="button" class="link" id="my-reports" data-i18n="myReports"></button>
                 </div>
-                <div class="actions" id="samples" role="group" data-i18n-label="useSample"></div>
-                <button type="button" class="link" id="back-to-report" data-i18n="backToReport"></button>
+                <div id="compose" hidden>
+                  <div class="actions">
+                    <button type="button" class="button primary" id="explain" data-i18n="explain"></button>
+                    <button type="button" class="link" id="choose-file" data-i18n="upload"></button>
+                    <button type="button" class="link phone-only" id="take-photo" data-i18n="takePhoto"></button>
+                    <button type="button" class="link" id="back-to-report" data-i18n="backToReport"></button>
+                  </div>
+                  <div class="actions" id="samples" role="group" data-i18n-label="useSample"></div>
+                  <p class="notice" id="notice" data-i18n="notice"></p>
+                </div>
+                <div id="start-message" aria-live="polite"></div>
+                <input type="file" id="file" accept=".pdf,.txt,.jpg,.jpeg,.png,application/pdf,text/plain,image/jpeg,image/png" hidden />
+                <input type="file" id="camera" accept="image/jpeg,image/png" capture="environment" hidden />
               </div>
-              <input type="file" id="file" accept=".pdf,.txt,.jpg,.jpeg,.png,application/pdf,text/plain,image/jpeg,image/png" hidden />
-              <input type="file" id="camera" accept="image/jpeg,image/png" capture="environment" hidden />
             </div>
 
             <div class="right">
+              <nav class="jump" id="jump" data-i18n-label="jumpTo" hidden></nav>
               <p class="card status" id="status" role="status" hidden></p>
               <div id="problem"></div>
               <div id="result"></div>
+              <section class="card" id="compare" hidden></section>
             </div>
           </div>
         </div>
@@ -85,10 +119,11 @@
           <div class="wrap ask-grid">
             <div>
               <h2 id="ask-heading" data-i18n="askHeading"></h2>
+              <p class="ask-intro" data-i18n="askIntro"></p>
               <ol class="rules">
-                <li data-i18n="rule1"></li>
-                <li data-i18n="rule2"></li>
-                <li data-i18n="rule3"></li>
+                <li><span class="cap" aria-hidden="true"><i></i><i></i></span><span data-i18n="rule1"></span></li>
+                <li><span class="cap" aria-hidden="true"><i></i><i></i></span><span data-i18n="rule2"></span></li>
+                <li><span class="cap" aria-hidden="true"><i></i><i></i></span><span data-i18n="rule3"></span></li>
               </ol>
             </div>
             <div class="chat">
@@ -96,9 +131,15 @@
               <div class="suggestions" id="suggestions"></div>
               <form id="ask-form">
                 <label for="question" class="visually-hidden" data-i18n="questionLabel"></label>
-                <input id="question" maxlength="500" autocomplete="off" data-i18n-placeholder="questionLabel" />
-                <button type="submit" class="button" data-i18n="ask"></button>
+                <input id="question" maxlength="500" autocomplete="off" data-i18n-placeholder="askExample" />
+                <button type="button" class="speak" id="speak" data-i18n-label="speakQuestion" aria-pressed="false" hidden>
+                  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+                    <path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3ZM5 11a7 7 0 0 0 14 0M12 18v3" />
+                  </svg>
+                </button>
+                <button type="submit" class="button primary" data-i18n="ask"></button>
               </form>
+              <p class="voice-notice" id="voice-notice" data-i18n="voiceNotice" hidden></p>
             </div>
           </div>
         </section>
@@ -138,9 +179,16 @@
         <p class="lead" data-i18n="partsSubhead"></p>
         <ul class="part-list" id="part-list"></ul>
       </section>
+
+      <section id="saved" class="wrap page" aria-labelledby="saved-heading" hidden>
+        <button type="button" class="link" id="saved-back" data-i18n="backToReport"></button>
+        <h1 id="saved-heading" data-i18n="myReports" tabindex="-1"></h1>
+        <p class="lead" data-i18n="myReportsSubhead"></p>
+        <div id="saved-list"></div>
+      </section>
     </main>
 
-    <footer class="foot"><p class="wrap" data-i18n="footer"></p></footer>
+    <footer class="foot"><p class="wrap"><span data-i18n="footer"></span><span data-i18n="synthetic"></span></p></footer>
 
     <div class="toast" id="toast" role="status"></div>
 
@@ -157,6 +205,30 @@
         </div>
       </form>
     </dialog>
+
+    <dialog id="save" class="modal" aria-labelledby="save-heading">
+      <form method="dialog">
+        <h2 id="save-heading" data-i18n="saveReport"></h2>
+        <p data-i18n="saveHelp"></p>
+        <label for="save-person" data-i18n="whoseReport"></label>
+        <input id="save-person" list="people" maxlength="60" pattern=".*\S.*" required autocomplete="off" />
+        <datalist id="people"></datalist>
+        <label for="save-date" data-i18n="reportDate"></label>
+        <input id="save-date" type="date" required />
+        <div class="actions">
+          <button type="submit" class="button primary" value="ok" data-i18n="save"></button>
+          <button type="submit" class="button" value="cancel" data-i18n="cancel" formnovalidate></button>
+        </div>
+      </form>
+    </dialog>
+
+    <template id="blip">
+      <svg class="blip" viewBox="0 0 70 22" aria-hidden="true"><path d="M0 12H18l4-4 4 4H32l3 5 4-15 5 18 3-8H70" /></svg>
+    </template>
+
+    <template id="speaker">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 10v4h3l5 4V6L7 10ZM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11" /></svg>
+    </template>
 
     <div id="print-sheet" aria-hidden="true"></div>
     <noscript>MedEase needs JavaScript.</noscript>

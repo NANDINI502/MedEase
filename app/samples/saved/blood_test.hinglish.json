@@ -1,0 +1,254 @@
+{
+  "analysis": {
+    "is_medical_report": true,
+    "title": "Complete Blood Count and Iron Studies",
+    "key_points": [
+      {
+        "text": "Aapke red blood cells size mein chhote (microcytic) aur rang mein halke (hypochromic) hain.",
+        "lines": [
+          18
+        ]
+      },
+      {
+        "text": "Report ke mutabik yeh findings iron deficiency anaemia ki taraf ishara karti hain.",
+        "lines": [
+          19
+        ]
+      },
+      {
+        "text": "Clinical correlation ki salah di gayi hai, yani doctor is report ko aapke symptoms se milakar dekhein.",
+        "lines": [
+          20
+        ]
+      }
+    ],
+    "results": [
+      {
+        "name": "Haemoglobin",
+        "simple_name": "Haemoglobin",
+        "value": "10.2",
+        "unit": "g/dL",
+        "reference": "12.0 - 15.0",
+        "lab_flag": "L",
+        "what_it_measures": "Yeh khoon mein oxygen le jaane wale protein ki matra batata hai.",
+        "lines": [
+          6
+        ]
+      },
+      {
+        "name": "RBC count",
+        "simple_name": "RBC count",
+        "value": "4.4",
+        "unit": "million/uL",
+        "reference": "3.8 - 4.8",
+        "lab_flag": null,
+        "what_it_measures": "RBC count aapke khoon mein red blood cells ki sankhya dikhata hai.",
+        "lines": [
+          7
+        ]
+      },
+      {
+        "name": "Haematocrit (PCV)",
+        "simple_name": "Haematocrit (PCV)",
+        "value": "32",
+        "unit": "%",
+        "reference": "36 - 46",
+        "lab_flag": "L",
+        "what_it_measures": "Haematocrit aapke khoon ka kitna hissa red cells ka hai, yeh batata hai.",
+        "lines": [
+          8
+        ]
+      },
+      {
+        "name": "MCV",
+        "simple_name": "MCV",
+        "value": "72.7",
+        "unit": "fL",
+        "reference": "83 - 101",
+        "lab_flag": "L",
+        "what_it_measures": "MCV aapke red cell ka average size (volume) batata hai.",
+        "lines": [
+          9
+        ]
+      },
+      {
+        "name": "MCH",
+        "simple_name": "MCH",
+        "value": "23.2",
+        "unit": "pg",
+        "reference": "27 - 32",
+        "lab_flag": "L",
+        "what_it_measures": "MCH ek red cell mein hemoglobin ki average matra dikhata hai.",
+        "lines": [
+          10
+        ]
+      },
+      {
+        "name": "MCHC",
+        "simple_name": "MCHC",
+        "value": "31.9",
+        "unit": "g/dL",
+        "reference": "31.5 - 34.5",
+        "lab_flag": null,
+        "what_it_measures": "MCHC red cell ki hemoglobin concentration ka level batata hai.",
+        "lines": [
+          11
+        ]
+      },
+      {
+        "name": "RDW-CV",
+        "simple_name": "RDW-CV",
+        "value": "16.8",
+        "unit": "%",
+        "reference": "11.6 - 14.0",
+        "lab_flag": "H",
+        "what_it_measures": "RDW-CV red cells ke size variation ko dikhata hai.",
+        "lines": [
+          12
+        ]
+      },
+      {
+        "name": "Total WBC count",
+        "simple_name": "Total WBC count",
+        "value": "7,200",
+        "unit": "/uL",
+        "reference": "4,000 - 10,000",
+        "lab_flag": null,
+        "what_it_measures": "WBC count aapke immune cells ki sankhya batata hai.",
+        "lines": [
+          13
+        ]
+      },
+      {
+        "name": "Platelet count",
+        "simple_name": "Platelet count",
+        "value": "3,10,000",
+        "unit": "/uL",
+        "reference": "1,50,000 - 4,10,000",
+        "lab_flag": null,
+        "what_it_measures": "Yeh khoon jamne mein madad karne wale platelets ki sankhya batata hai.",
+        "lines": [
+          14
+        ]
+      },
+      {
+        "name": "Serum ferritin",
+        "simple_name": "Serum ferritin",
+        "value": "8",
+        "unit": "ng/mL",
+        "reference": "13 - 150",
+        "lab_flag": "L",
+        "what_it_measures": "Ferritin aapke sharir mein iron ke storage level ko batata hai.",
+        "lines": [
+          15
+        ]
+      },
+      {
+        "name": "Vitamin B12",
+        "simple_name": "Vitamin B12",
+        "value": "412",
+        "unit": "pg/mL",
+        "reference": "197 - 771",
+        "lab_flag": null,
+        "what_it_measures": "Yeh khoon mein Vitamin B12 ki matra batata hai.",
+        "lines": [
+          16
+        ]
+      }
+    ],
+    "findings": [],
+    "words": [
+      {
+        "term": "microcytic",
+        "meaning": "cell ka size chhota hona"
+      },
+      {
+        "term": "hypochromic",
+        "meaning": "cell ka rang kam hona, kam hemoglobin"
+      },
+      {
+        "term": "anaemia",
+        "meaning": "Khoon mein hemoglobin ya red cells ki kami"
+      },
+      {
+        "term": "ferritin",
+        "meaning": "Iron ka storage protein, iron level ka indicator"
+      },
+      {
+        "term": "RDW-CV",
+        "meaning": "Red cell size variation ka percent"
+      },
+      {
+        "term": "MCV",
+        "meaning": "Mean Corpuscular Volume, average red cell size"
+      },
+      {
+        "term": "MCH",
+        "meaning": "Mean Corpuscular Hemoglobin, ek cell mein hemoglobin ki matra"
+      },
+      {
+        "term": "MCHC",
+        "meaning": "Mean Corpuscular Hemoglobin Concentration, hemoglobin ki concentration"
+      }
+    ],
+    "doctor_questions": [
+      {
+        "text": "Haemoglobin ka low result aapke iron deficiency ko kaise dikhata hai?",
+        "lines": [
+          6
+        ]
+      },
+      {
+        "text": "RDW-CV ka high hona iron deficiency anaemia mein kya batata hai?",
+        "lines": [
+          12
+        ]
+      },
+      {
+        "text": "Serum ferritin ka low value iron stores ke baare mein kya batata hai?",
+        "lines": [
+          15
+        ]
+      },
+      {
+        "text": "Microcytic aur hypochromic red cells ka matlab kya hai?",
+        "lines": [
+          18,
+          19
+        ]
+      },
+      {
+        "text": "Clinical correlation karne se doctor ko kya fayda hota hai?",
+        "lines": [
+          20
+        ]
+      }
+    ],
+    "suggested_questions": [
+      "Mere haemoglobin ka value kitna hai?",
+      "Report iron deficiency anaemia suggest karti hai?",
+      "Ferritin ka kya matlab hai?"
+    ]
+  },
+  "answers": {
+    "Mere haemoglobin ka value kitna hai?": {
+      "status": "answered",
+      "text": "Aapka haemoglobin 10.2 g/dL hai.",
+      "lines": [
+        6
+      ]
+    },
+    "Report iron deficiency anaemia suggest karti hai?": {
+      "status": "answered",
+      "text": "Haan, report mein likha hai ki findings iron deficiency anaemia suggest karti hain.",
+      "lines": [
+        19
+      ]
+    },
+    "Ferritin ka kya matlab hai?": {
+      "status": "word_meaning",
+      "text": "Ferritin ek protein hai jo aapke sharir mein iron ki storage ko dikhata hai.",
+      "lines": []
+    }
+  }
+}

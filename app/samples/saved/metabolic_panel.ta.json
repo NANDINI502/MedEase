@@ -1,0 +1,251 @@
+{
+  "analysis": {
+    "is_medical_report": true,
+    "title": "வெறும் வயிற்றுச் சர்க்கரை, கொலஸ்ட்ரால், தைராய்டு பரிசோதனை",
+    "key_points": [
+      {
+        "text": "வெறும் வயிற்றில் உங்கள் சர்க்கரை 118 mg/dL. இது அச்சிட்ட வரம்பை விட அதிகம்.",
+        "lines": [
+          6
+        ]
+      },
+      {
+        "text": "HbA1c 6.1 % ஆகும். இந்த ஆய்வகத்தின்படி 5.7 முதல் 6.4 % வரை prediabetes வரம்பு.",
+        "lines": [
+          7,
+          17
+        ]
+      },
+      {
+        "text": "Total cholesterol, LDL, Triglycerides ஆகியவை அச்சிட்ட எல்லையை விட அதிகம்.",
+        "lines": [
+          8,
+          9,
+          11
+        ]
+      },
+      {
+        "text": "Vitamin D 18 ng/mL ஆகும். இது அச்சிட்ட வரம்பை விடக் குறைவாக உள்ளது.",
+        "lines": [
+          14
+        ]
+      },
+      {
+        "text": "இந்த முடிவுகளை உங்கள் மருத்துவரிடம் காட்டுமாறு அறிக்கை சொல்கிறது.",
+        "lines": [
+          18
+        ]
+      }
+    ],
+    "results": [
+      {
+        "name": "Fasting glucose",
+        "simple_name": "Fasting glucose",
+        "value": "118",
+        "unit": "mg/dL",
+        "reference": "70 - 99",
+        "lab_flag": "H",
+        "what_it_measures": "வெறும் வயிற்றில் இரத்தத்தில் உள்ள சர்க்கரையின் அளவைக் காட்டும்.",
+        "lines": [
+          6
+        ]
+      },
+      {
+        "name": "HbA1c",
+        "simple_name": "HbA1c",
+        "value": "6.1",
+        "unit": "%",
+        "reference": "< 5.7",
+        "lab_flag": "H",
+        "what_it_measures": "கடந்த சில மாதங்களின் சராசரி சர்க்கரை அளவைக் காட்டும்.",
+        "lines": [
+          7
+        ]
+      },
+      {
+        "name": "Total cholesterol",
+        "simple_name": "Total cholesterol",
+        "value": "214",
+        "unit": "mg/dL",
+        "reference": "< 200",
+        "lab_flag": "H",
+        "what_it_measures": "இரத்தத்தில் உள்ள மொத்தக் கொலஸ்ட்ராலைக் காட்டும்.",
+        "lines": [
+          8
+        ]
+      },
+      {
+        "name": "LDL cholesterol",
+        "simple_name": "LDL cholesterol",
+        "value": "138",
+        "unit": "mg/dL",
+        "reference": "< 100",
+        "lab_flag": "H",
+        "what_it_measures": "இரத்தக் குழாய்களில் படியக்கூடிய கொலஸ்ட்ராலைக் காட்டும்.",
+        "lines": [
+          9
+        ]
+      },
+      {
+        "name": "HDL cholesterol",
+        "simple_name": "HDL cholesterol",
+        "value": "44",
+        "unit": "mg/dL",
+        "reference": "> 40",
+        "lab_flag": null,
+        "what_it_measures": "மிகுதியான கொலஸ்ட்ராலைக் கல்லீரலுக்குத் திருப்பி எடுத்துச் செல்லும் கொலஸ்ட்ராலைக் காட்டும்.",
+        "lines": [
+          10
+        ]
+      },
+      {
+        "name": "Triglycerides",
+        "simple_name": "Triglycerides",
+        "value": "160",
+        "unit": "mg/dL",
+        "reference": "< 150",
+        "lab_flag": "H",
+        "what_it_measures": "இரத்தத்தில் உள்ள ஒரு வகைக் கொழுப்பின் அளவைக் காட்டும்.",
+        "lines": [
+          11
+        ]
+      },
+      {
+        "name": "TSH",
+        "simple_name": "TSH",
+        "value": "2.8",
+        "unit": "uIU/mL",
+        "reference": "0.4 - 4.0",
+        "lab_flag": null,
+        "what_it_measures": "தைராய்டை வேலை செய்யத் தூண்டும் ஹார்மோனின் அளவைக் காட்டும்.",
+        "lines": [
+          12
+        ]
+      },
+      {
+        "name": "Serum creatinine",
+        "simple_name": "Serum creatinine",
+        "value": "0.9",
+        "unit": "mg/dL",
+        "reference": "0.7 - 1.3",
+        "lab_flag": null,
+        "what_it_measures": "சிறுநீரகங்கள் எவ்வளவு நன்றாக வேலை செய்கின்றன என்பதை மதிப்பிட உதவும்.",
+        "lines": [
+          13
+        ]
+      },
+      {
+        "name": "Vitamin D (25-OH)",
+        "simple_name": "Vitamin D (25-OH)",
+        "value": "18",
+        "unit": "ng/mL",
+        "reference": "30 - 100",
+        "lab_flag": null,
+        "what_it_measures": "உடலில் சேமித்துள்ள Vitamin D அளவைக் காட்டும்.",
+        "lines": [
+          14
+        ]
+      },
+      {
+        "name": "hs-CRP",
+        "simple_name": "hs-CRP",
+        "value": "1.4",
+        "unit": "mg/L",
+        "reference": null,
+        "lab_flag": null,
+        "what_it_measures": "உடலில் அழற்சியைக் காட்டும் புரதத்தின் அளவைக் காட்டும்.",
+        "lines": [
+          15
+        ]
+      }
+    ],
+    "findings": [],
+    "words": [
+      {
+        "term": "HbA1c",
+        "meaning": "கடந்த சில மாதங்களின் சராசரி சர்க்கரையைக் காட்டும் பரிசோதனை."
+      },
+      {
+        "term": "prediabetes",
+        "meaning": "சர்க்கரை வழக்கத்தை விட அதிகம், ஆனால் நீரிழிவு நோய் என்று சொல்லும் அளவுக்கு இல்லாத நிலை."
+      },
+      {
+        "term": "LDL",
+        "meaning": "இரத்தக் குழாய்களில் படியக்கூடிய கொலஸ்ட்ரால்."
+      },
+      {
+        "term": "Triglycerides",
+        "meaning": "இரத்தத்தில் உள்ள ஒரு வகைக் கொழுப்பு."
+      },
+      {
+        "term": "TSH",
+        "meaning": "தைராய்டை வேலை செய்யத் தூண்டும் ஹார்மோன்."
+      },
+      {
+        "term": "creatinine",
+        "meaning": "தசைகளில் உருவாகி, சிறுநீரகங்கள் வெளியேற்றும் கழிவுப் பொருள்."
+      },
+      {
+        "term": "hs-CRP",
+        "meaning": "உடலில் அழற்சியைக் காட்டும் புரதம். மிகக் குறைந்த அளவிலும் இதை அளவிட முடியும்."
+      }
+    ],
+    "doctor_questions": [
+      {
+        "text": "என் HbA1c 6.1 % ஆக இருப்பதன் பொருள் என்ன?",
+        "lines": [
+          7,
+          17
+        ]
+      },
+      {
+        "text": "கொலஸ்ட்ரால், Triglycerides பற்றி அடுத்து என்ன பரிசோதிக்க வேண்டும்?",
+        "lines": [
+          8,
+          9,
+          11
+        ]
+      },
+      {
+        "text": "Vitamin D குறைவாக இருப்பதற்குக் காரணம் என்ன?",
+        "lines": [
+          14
+        ]
+      },
+      {
+        "text": "hs-CRP க்கு வரம்பு அச்சிடப்படவில்லை. 1.4 mg/L என்றால் என்ன பொருள்?",
+        "lines": [
+          15
+        ]
+      }
+    ],
+    "suggested_questions": [
+      "வெறும் வயிற்றில் என் சர்க்கரை அளவு என்ன?",
+      "என் Vitamin D குறைவாக உள்ளதா?",
+      "prediabetes என்றால் என்ன?"
+    ]
+  },
+  "answers": {
+    "வெறும் வயிற்றில் என் சர்க்கரை அளவு என்ன?": {
+      "status": "answered",
+      "text": "வெறும் வயிற்றில் உங்கள் சர்க்கரை 118 mg/dL.",
+      "lines": [
+        6
+      ]
+    },
+    "என் Vitamin D குறைவாக உள்ளதா?": {
+      "status": "answered",
+      "text": "ஆம், Vitamin D 18 ng/mL ஆகும். அச்சிட்ட வரம்பு 30 - 100 ng/mL, அதை விடக் குறைவாக உள்ளது.",
+      "lines": [
+        14
+      ]
+    },
+    "prediabetes என்றால் என்ன?": {
+      "status": "word_meaning",
+      "text": "Prediabetes என்பது சர்க்கரை வழக்கத்தை விட அதிகமாக, ஆனால் நீரிழிவு நோய் என்று சொல்லும் அளவுக்கு இல்லாத நிலை.",
+      "lines": [
+        17
+      ]
+    }
+  }
+}

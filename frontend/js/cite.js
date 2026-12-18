@@ -14,7 +14,6 @@ export function cite(text, lines, lang) {
     "button",
     { type: "button", class: "cite", onclick: () => jump(lines) },
     h("span", { lang }, text),
-    " ",
-    h("span", { class: "where" }, lines.slice(0, 2).map((n) => t("lineN", { n })).join(", ")),
+    h("span", { class: "where" }, `${lines.slice(0, 2).map((n) => t("lineN", { n })).join(", ")} →`),
   );
 }

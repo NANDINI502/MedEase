@@ -156,16 +156,12 @@
     "findings": [],
     "words": [
       {
-        "term": "glucose",
-        "meaning": "shakkar ki matra"
-      },
-      {
         "term": "HbA1c",
-        "meaning": "purane 3 mahine ki average sugar"
+        "meaning": "pichhle kuch mahinon ki average sugar"
       },
       {
         "term": "cholesterol",
-        "meaning": "cholesterol"
+        "meaning": "khoon mein ek tarah ki charbi"
       },
       {
         "term": "LDL",
@@ -177,7 +173,7 @@
       },
       {
         "term": "triglycerides",
-        "meaning": "triglyceride"
+        "meaning": "khoon mein charbi ka ek prakaar"
       },
       {
         "term": "TSH",
@@ -190,10 +186,6 @@
       {
         "term": "Vitamin D",
         "meaning": "vitamin D"
-      },
-      {
-        "term": "hs-CRP",
-        "meaning": "inflammation marker"
       }
     ],
     "doctor_questions": [

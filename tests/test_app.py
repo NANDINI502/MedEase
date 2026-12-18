@@ -8,7 +8,7 @@ from reportlab.pdfgen import canvas
 
 from app import config, extract, llm, samples, service
 from app.main import app
-from app.schemas import Answer, AskRequest
+from app.schemas import AnalyzeRequest, Answer, AskRequest, ReportAnalysis
 
 client = TestClient(app, raise_server_exceptions=False)
 BLOOD = samples.all_samples()[0]["text"]
@@ -106,3 +106,52 @@ def test_unconfirmed_answer_does_not_point_at_missing_lines():
     answer = Answer(status="answered", text="It is 99.", lines=[])
     settled = service.settle_answer(answer, service.report_lines(BLOOD), request)
     assert settled["status"] == "unconfirmed" and "lines" not in settled["text"]
+
+
+def test_line_references_are_removed_from_an_answer(monkeypatch):
+    reply = Answer(status="needs_doctor", text="Haemoglobin is low (line 6). Ask your doctor.", lines=[6])
+    monkeypatch.setattr(llm, "call", lambda *_args: reply)
+    _, settled = service.run_answer(AskRequest(text=BLOOD, question="What should I do?", language="en"))
+    assert settled["text"] == "Haemoglobin is low. Ask your doctor."
+
+
+def analysis_with(text: str) -> ReportAnalysis:
+    result = {
+        "simple_name": "x", "unit": "g/dL", "lab_flag": None, "what_it_measures": "It shows sugar in blood.",
+    }  # fmt: skip
+    return ReportAnalysis(
+        is_medical_report=True,
+        title="",
+        key_points=[{"text": text, "lines": [6, 11]}],
+        results=[
+            {"name": "Haemoglobin", "value": "10.2", "reference": "12.0 - 15.0", "lines": [6], **result},
+            {"name": "MCHC", "value": "31.9", "reference": "31.5 - 34.5", "lines": [11], **result},
+        ],
+        findings=[],
+        words=[],
+        doctor_questions=[],
+        suggested_questions=[],
+    )
+
+
+def test_one_meaning_for_two_tests_is_dropped():
+    shown = service.analysis_response(analysis_with("x"), BLOOD)
+    assert [item["what_it_measures"] for item in shown["results"]] == ["", ""]
+
+
+def test_rows_that_show_the_opposite_are_not_cited():
+    def cited(text: str) -> list[list[int]]:
+        points = service.analysis_response(analysis_with(text), BLOOD)["key_points"]
+        return [point["lines"] for point in points]
+
+    # Line 6 is below its range, and line 11 is inside.
+    assert cited("कई नतीजे कम हैं।") == [[6]]
+    assert cited("कई नतीजे ज़्यादा हैं।") == []
+    assert cited("कई नतीजे छपे हैं।") == [[6, 11]]
+
+
+def test_an_english_reply_is_asked_again(monkeypatch):
+    replies = [analysis_with("Haemoglobin is low."), analysis_with("ஹீமோகுளோபின் குறைவு.")]
+    monkeypatch.setattr(llm, "call", lambda *_args: replies.pop(0))
+    analysis = service.run_analysis(AnalyzeRequest(text=BLOOD, language="ta"))
+    assert analysis.key_points[0].text == "ஹீமோகுளோபின் குறைவு." and not replies

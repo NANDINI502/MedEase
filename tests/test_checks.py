@@ -2,8 +2,8 @@ import json
 
 import pytest
 
-from app import checks, samples
-from app.schemas import ReportAnalysis, Result
+from app import checks, claims, ranges, samples, service, urgent
+from app.schemas import Answer, AskRequest, ReportAnalysis, Result
 
 
 def result(**changes) -> Result:
@@ -43,7 +43,7 @@ def result(**changes) -> Result:
     ],
 )
 def test_range_status(value, reference, unit, status):
-    assert checks.range_status(value, reference, unit) == status
+    assert ranges.range_status(value, reference, unit) == status
 
 
 def test_a_number_from_the_range_is_not_accepted_as_the_value():
@@ -96,12 +96,12 @@ def test_organ_lines_under_findings_must_be_explained():
     ],
 )
 def test_urgent_symptoms(question):
-    assert checks.urgent_symptoms(question)
+    assert urgent.urgent_symptoms(question)
 
 
 @pytest.mark.parametrize("question", ["What is ferritin?", "Mera haemoglobin kitna hai?"])
 def test_ordinary_questions_are_not_urgent(question):
-    assert not checks.urgent_symptoms(question)
+    assert not urgent.urgent_symptoms(question)
 
 
 def test_alarm_respects_negation():
@@ -116,3 +116,99 @@ def test_saved_samples_lose_no_results(path):
     analysis = ReportAnalysis.model_validate(json.loads(path.read_text("utf-8"))["analysis"])
     checked = checks.check_analysis(analysis, lines)
     assert len(checked["results"]) == len(analysis.results)
+
+
+@pytest.mark.parametrize(
+    ("text", "line", "wrong"),
+    [
+        ("Your haemoglobin is normal.", "Haemoglobin   10.2   g/dL   12.0 - 15.0   L", {"in_range"}),
+        ("Your haemoglobin is high.", "Haemoglobin   10.2   g/dL   12.0 - 15.0   L", {"above"}),
+        ("Your haemoglobin is below the normal range.", "Haemoglobin   10.2   g/dL   12.0 - 15.0", set()),
+        ("The normal range is 12.0 - 15.0.", "Haemoglobin   10.2   g/dL   12.0 - 15.0", set()),
+        ("It is within the normal range.", "Haemoglobin   10.2   g/dL   12.0 - 15.0", {"in_range"}),
+        ("Your hs-CRP is normal.", "hs-CRP   1.4   mg/L", {"in_range"}),
+        ("Heart size is normal.", "Heart size is within normal limits.", set()),
+        ("It is not high.", "TSH   2.8   uIU/mL   0.4 - 4.0", set()),
+        ("HDL cholesterol is within the range.", "HDL cholesterol   44   mg/dL   > 40", set()),
+        ("हीमोग्लोबिन सामान्य है।", "Haemoglobin   10.2   g/dL   12.0 - 15.0", {"in_range"}),
+        ("हीमोग्लोबिन सामान्य सीमा से कम है।", "Haemoglobin   10.2   g/dL   12.0 - 15.0", set()),
+        ("हिमोग्लोबिन सामान्य आहे.", "Haemoglobin   10.2   g/dL   12.0 - 15.0", {"in_range"}),
+        ("हिमोग्लोबिन कमी आहे.", "Haemoglobin   10.2   g/dL   12.0 - 15.0", set()),
+        ("ஹீமோகுளோபின் அதிகமாக உள்ளது.", "Haemoglobin   10.2   g/dL   12.0 - 15.0", {"above"}),
+        ("ஹீமோகுளோபின் இயல்பை விட குறைவாக உள்ளது.", "Haemoglobin   10.2   g/dL   12.0 - 15.0", set()),
+        ("হিমোগ্লোবিন স্বাভাবিক সীমার মধ্যে আছে।", "Haemoglobin   10.2   g/dL   12.0 - 15.0", {"in_range"}),
+        ("হিমোগ্লোবিন স্বাভাবিকের চেয়ে কম।", "Haemoglobin   10.2   g/dL   12.0 - 15.0", set()),
+        ("Zyada jaankari ke liye doctor se poochein.", "TSH   2.8   uIU/mL   0.4 - 4.0", set()),
+    ],
+)
+def test_directions_must_match_the_cited_line(text, line, wrong):
+    assert claims.unsupported_directions(text, [line]) == wrong
+
+
+@pytest.mark.parametrize(
+    ("text", "known", "expected"),
+    [
+        ("You should take iron tablets.", [], True),
+        ("Metformin can help.", [], True),
+        ("Ferrous sulphate is often used.", [], True),
+        ("Doctors often give Shelcal.", [], True),
+        ("60 mg daily helps.", [], True),
+        ("तुम्ही गोळ्या घ्या.", [], True),
+        ("உங்கள் மருத்துவர் முடிவு எடுக்க வேண்டும்.", [], False),
+        ("আপনার ডাক্তার সিদ্ধান্ত নেবেন।", [], False),
+        ("Your glucose is 118 mg/dL.", [], False),
+        ("Aapko iron ki goli leni chahiye.", [], True),
+        ("आपको आयरन लेना चाहिए।", [], True),
+        ("The report does not mention metformin.", ["Can I take metformin?"], False),
+        ("Your doctor must decide on iron tablets.", ["Which iron tablet should I take?"], False),
+        ("The report says iron tablets were given.", ["On iron tablets for 2 weeks"], False),
+        ("Your doctor can tell you whether you should take anything.", [], False),
+        ("Doctor se poochein ki aapko kya lena chahiye.", [], False),
+        ("Your haemoglobin is 10.2 g/dL in April.", [], False),
+    ],
+)
+def test_medicine_advice(text, known, expected):
+    assert claims.suggests_medicine(text, known) is expected
+
+
+def test_medicine_advice_is_replaced():
+    request = AskRequest(text="Haemoglobin   10.2   g/dL   12.0 - 15.0", question="What to do?", language="en")
+    answer = Answer(status="answered", text="You should take iron tablets.", lines=[1])
+    settled = service.settle_answer(answer, service.report_lines(request.text), request)
+    assert settled["status"] == "needs_doctor" and "tablets" not in settled["text"]
+
+
+@pytest.mark.parametrize("path", sorted(samples.SAVED.glob("*.json")), ids=lambda path: path.stem)
+def test_saved_explanations_pass_every_check(path):
+    key, language, _ = path.name.split(".")
+    text = next(s["text"] for s in samples.all_samples() if s["id"] == key)
+    raw = json.loads(path.read_text("utf-8"))
+    shown = service.analysis_response(ReportAnalysis.model_validate(raw["analysis"]), text)
+    assert service.in_language(ReportAnalysis.model_validate(raw["analysis"]), language)
+    for part in ("key_points", "findings", "results", "words"):
+        assert len(shown[part]) == len(raw["analysis"][part]), part
+    if language in ("mr", "ta", "bn"):
+        assert all(result["what_it_measures"] for result in shown["results"])
+
+
+def saved_answers():
+    for path in sorted(samples.SAVED.glob("*.json")):
+        key, language, _ = path.name.split(".")
+        text = next(s["text"] for s in samples.all_samples() if s["id"] == key)
+        for question, raw in json.loads(path.read_text("utf-8"))["answers"].items():
+            yield pytest.param(text, language, question, raw, id=f"{path.stem}-{raw['status']}")
+
+
+@pytest.mark.parametrize(("text", "language", "question", "raw"), list(saved_answers()))
+def test_saved_answers_still_pass(text, language, question, raw):
+    request = AskRequest(text=text, question=question, language=language)
+    settled = service.settle_answer(Answer.model_validate(raw), service.report_lines(text), request)
+    assert settled["text"] == raw["text"]
+
+
+@pytest.mark.parametrize(
+    "question",
+    ["छातीत दुखत आहे", "मला श्वास घ्यायला त्रास होतो", "நெஞ்சு வலி", "மூச்சு விட முடியவில்லை", "বুকে ব্যথা হচ্ছে", "শ্বাস নিতে কষ্ট"],
+)
+def test_urgent_words_in_more_languages(question):
+    assert urgent.urgent_symptoms(question)

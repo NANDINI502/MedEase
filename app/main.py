@@ -7,9 +7,9 @@ from fastapi import FastAPI, Header, Request, UploadFile
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
-from app import checks, config, extract, samples, service
+from app import compare, config, extract, prescription, samples, service, urgent
 from app.llm import LLMError
-from app.schemas import Answer, AnalyzeRequest, AskRequest, ReportAnalysis
+from app.schemas import Answer, AnalyzeRequest, AskRequest, CompareRequest, ReportAnalysis
 
 # Windows can report .mjs as text/plain, which browsers refuse to run as a module.
 mimetypes.add_type("text/javascript", ".mjs")
@@ -55,7 +55,7 @@ def health():
 
 @app.get("/api/samples")
 def list_samples():
-    return {"samples": samples.all_samples(), "urgent_pattern": checks.SYMPTOMS.pattern}
+    return {"samples": samples.all_samples(), "urgent_pattern": urgent.SYMPTOMS.pattern}
 
 
 @app.post("/api/extract")
@@ -79,6 +79,9 @@ def extract_file(file: UploadFile):
 
 @app.post("/api/analyze")
 def analyze(body: AnalyzeRequest, x_demo_code: str | None = Header(None)):
+    lines = service.report_lines(body.text)
+    if medicines := prescription.read_prescription(lines):
+        return {"lines": lines, "medicines": medicines}
     if parts := service.parts_needed(body.text):
         return {"parts": parts}
     if stored := samples.saved(body.text, body.language):
@@ -93,23 +96,28 @@ def analyze(body: AnalyzeRequest, x_demo_code: str | None = Header(None)):
     return {"saved": False, **service.analysis_response(analysis, body.text)}
 
 
+@app.post("/api/compare")
+def compare_reports(body: CompareRequest):
+    return compare.compare_reports(service.report_lines(body.before), service.report_lines(body.now))
+
+
 @app.post("/api/ask")
 def ask(body: AskRequest, x_demo_code: str | None = Header(None)):
-    urgent = checks.urgent_symptoms(body.question)
+    is_urgent = urgent.urgent_symptoms(body.question)
     if service.parts_needed(body.text):
-        return error("failed", urgent=urgent)
+        return error("failed", urgent=is_urgent)
     stored = samples.saved(body.text, body.language)
     if stored and (raw := stored["answers"].get(body.question)):
         lines = service.report_lines(body.text)
         answer = service.settle_answer(Answer.model_validate(raw), lines, body)
-        return {"saved": True, "urgent": urgent, **answer}
+        return {"saved": True, "urgent": is_urgent, **answer}
     if not allowed(x_demo_code):
-        return error("demo_code", urgent=urgent)
+        return error("demo_code", urgent=is_urgent)
     try:
         _, answer = service.run_answer(body)
     except LLMError as problem:
-        return error(problem.code, retry_after=problem.retry_after, urgent=urgent)
-    return {"saved": False, "urgent": urgent, **answer}
+        return error(problem.code, retry_after=problem.retry_after, urgent=is_urgent)
+    return {"saved": False, "urgent": is_urgent, **answer}
 
 
 app.frontend("/", directory=Path(__file__).resolve().parent.parent / "frontend")

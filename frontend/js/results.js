@@ -1,69 +1,29 @@
 // The four result cards.
+import { card, statusChip, statusClass } from "./card.js";
 import { cite, jump } from "./cite.js";
-import { h, reducedMotion, toast, vars } from "./dom.js";
+import { h, toast, vars } from "./dom.js";
 import { HTML_LANG, t } from "./i18n.js";
-import { listenButton } from "./listen.js";
 import { printSheet, questionsToTake } from "./print.js";
+import { shareOnWhatsApp } from "./share.js";
+import { inRange, needsLook, statusText } from "./wording.js";
 
-// A lab mark that disagrees with the printed range deserves a look as well.
-const needsLook = (r) => r.status === "below" || r.status === "above" || r.flag_state === "mismatch";
-const inRange = (r) => r.status === "in_range";
-const CHIP = { below: "low", above: "high", in_range: "in", no_range: "note", text_result: "note" };
-
-function card(title, spoken, language, ...content) {
+/** The lines behind the summary at the top of the page. */
+function sources(points) {
+  const lines = [...new Set(points.flatMap((point) => point.lines))].sort((a, b) => a - b);
   return h(
-    "section",
-    { class: "card" },
-    h("div", { class: "card-title" }, title, spoken.length > 0 && listenButton(language, spoken)),
-    ...content,
-  );
-}
-
-export function statusText(result) {
-  const range = result.reference;
-  if (result.status === "text_result") return t(range ? "text_reference" : "text_result", { range });
-  if (result.status === "no_range" && range) return t("unreadRange", { range });
-  return t(result.status, { range });
-}
-
-function countUp(node, total) {
-  if (reducedMotion() || !total) {
-    node.textContent = total;
-    return;
-  }
-  const start = performance.now();
-  const step = (now) => {
-    const done = Math.min(1, Math.max(0, (now - start) / 600));
-    node.textContent = Math.round(total * done);
-    if (done < 1) requestAnimationFrame(step);
-  };
-  step(start);
-}
-
-function tally(entries) {
-  return h(
-    "dl",
-    { class: "tally" },
-    entries.map(([count, label, className]) => {
-      const number = h("dd", { class: className });
-      countUp(number, count);
-      return h("div", {}, h("dt", {}, label), number);
-    }),
+    "div",
+    { class: "actions sources" },
+    lines.map((n) => h("button", { type: "button", class: "where", onclick: () => jump([n]) }, `${t("lineN", { n })} →`)),
   );
 }
 
 function shortVersion(data, lang, language, extra) {
-  const { results, words } = data;
-  const entries = [];
-  if (results.length) {
-    entries.push([results.filter(needsLook).length, t("tallyLook"), "red"]);
-    entries.push([results.filter(inRange).length, t("tallyIn")]);
-  }
-  if (words.length) entries.push([words.length, t("tallyWords")]);
   return card(
-    h("p", { class: "hand red" }, t("inShort")),
+    "card-short",
+    h("p", { class: "hand" }, t("inShort")),
     data.key_points.map((point) => point.text),
     language,
+    h("h2", { class: "headline", lang }, data.title || t("yourReport")),
     data.alarm_lines.length > 0 &&
       h(
         "div",
@@ -71,10 +31,9 @@ function shortVersion(data, lang, language, extra) {
         h("p", {}, h("strong", {}, t("alarm"))),
         data.alarm_lines.map((n) => cite(data.lines[n - 1], [n], "en")),
       ),
-    h("h2", { class: "headline", lang }, data.title || t("yourReport")),
-    h("div", { class: "overview" }, data.key_points.map((point) => cite(point.text, point.lines, lang))),
-    entries.length > 0 && tally(entries),
-    extra,
+    h("p", { class: "soft" }, t("heroLine")),
+    sources(data.key_points),
+    ...extra,
   );
 }
 
@@ -82,29 +41,29 @@ function rangeBar(result, index) {
   const { low, high, number } = result;
   const lo = low ?? 0;
   const hi = high ?? lo * 2;
-  const pad = 0.8 * (hi - lo);
-  const min = low === null ? 0 : Math.min(number, Math.max(0, lo - pad));
-  const max = Math.max(hi + pad, number * 1.05, min + 1e-9);
+  const span = hi - lo || 1;
+  const min = low === null ? 0 : Math.min(Math.max(0, lo - span * 0.8), number - span * 0.25);
+  const max = Math.max(hi + span * 0.8, number + span * 0.25);
   const at = (value) => ((value - min) / (max - min)) * 100;
-  // With no printed upper limit, the normal zone runs to the end of the bar.
-  const start = at(lo);
+  // With no printed limit on a side, the normal zone runs to that end of the bar.
+  const start = low === null ? 0 : at(lo);
   const end = high === null ? 100 : at(hi);
 
   const printed = result.reference.match(/\d[\d,]*(?:\.\d+)?/g) ?? [];
   let labels;
-  if (low === null) labels = [[end, result.reference]];
-  else if (high === null) labels = [[start, result.reference]];
-  else if (end - start < 26) labels = [[(start + end) / 2, result.reference]];
-  else labels = [[start, printed[0] ?? String(low)], [end, printed[1] ?? String(high)]];
+  if (low === null) labels = [[end, printed[0] ?? high]];
+  else if (high === null) labels = [[start, printed[0] ?? low]];
+  else if (end - start < 14) labels = [[(start + end) / 2, result.reference]];
+  else labels = [[start, printed[0] ?? low], [end, printed[1] ?? high]];
 
   const bar = h(
     "span",
-    { class: `range ${CHIP[result.status]}`, "aria-hidden": "true" },
+    { class: "range", "aria-hidden": "true" },
     h("span", { class: "track" }),
     h("span", { class: "zone" }),
-    h("span", { class: "dot" }),
+    h("span", { class: "marker" }),
     labels.map(([position, label]) =>
-      vars(h("span", { class: "limit" }, label), { at: `${Math.min(Math.max(position, 12), 88)}%` }),
+      vars(h("span", { class: "limit" }, String(label)), { at: `${Math.min(Math.max(position, 4), 96)}%` }),
     ),
   );
   return vars(bar, {
@@ -125,7 +84,7 @@ function resultRow(result, index, lang) {
       "span",
       { class: "row-name" },
       h("span", { class: "friendly", lang }, result.simple_name || result.name),
-      h("span", { class: `chip ${CHIP[result.status]}` }, t(`chip_${CHIP[result.status]}`)),
+      statusChip(result.status),
       result.simple_name !== result.name && h("small", { lang: "en" }, result.name),
     ),
     h("span", { class: "row-value", lang: "en" }, result.value, result.unit && h("small", {}, ` ${result.unit}`)),
@@ -150,7 +109,7 @@ function resultRow(result, index, lang) {
     button.setAttribute("aria-expanded", String(open));
     panel.inert = !open;
   });
-  return h("li", {}, button, panel);
+  return h("li", { class: statusClass(result.status) }, button, panel);
 }
 
 const FILTERS = [
@@ -159,17 +118,12 @@ const FILTERS = [
   ["in", inRange],
 ];
 
-/** The result rows with their filter buttons. */
+/** The filter buttons, and the result rows they choose from. */
 function resultList(results, lang) {
   const rows = results.map((result, index) => resultRow(result, index, lang));
   const empty = h("p", { class: "soft" }, t("filterEmpty"));
-  const tabs = FILTERS.map(([name, keep]) =>
-    h(
-      "button",
-      { type: "button", onclick: () => choose(name) },
-      `${t(`filter_${name}`)} `,
-      h("span", { class: "count" }, String(results.filter(keep).length)),
-    ),
+  const tabs = FILTERS.map(([name]) =>
+    h("button", { type: "button", onclick: () => choose(name) }, t(`filter_${name}`)),
   );
   function choose(chosen) {
     FILTERS.forEach(([name, keep], index) => {
@@ -180,25 +134,26 @@ function resultList(results, lang) {
     });
   }
   choose(results.some(needsLook) ? "look" : "all");
-  return [
-    h("div", { class: "segments", role: "group", "aria-label": t("stoodOut") }, tabs),
-    h("ul", { class: "rows" }, rows),
-    empty,
-  ];
+  return {
+    filters: h("div", { class: "segments", role: "group", "aria-label": t("stoodOut") }, tabs),
+    list: h("div", {}, h("ul", { class: "rows" }, rows), empty),
+  };
 }
 
 function stoodOut(data, lang, language) {
   const { results, findings, unexplained } = data;
   if (!results.length && !findings.length && !unexplained.length) return null;
+  const { filters, list } = results.length ? resultList(results, lang) : {};
   const spoken = [
     ...results.map((r) => `${r.name}: ${r.value} ${r.unit ?? ""}. ${statusText(r)}. ${r.what_it_measures}`),
     ...findings.map((item) => item.text),
   ];
   return card(
-    h("h2", {}, t("stoodOut")),
+    "card-results",
+    [h("h2", {}, t("stoodOut")), filters],
     spoken,
     language,
-    results.length > 0 && h("div", {}, resultList(results, lang)),
+    list,
     findings.length > 0 &&
       h(
         "div",
@@ -217,23 +172,26 @@ function stoodOut(data, lang, language) {
   );
 }
 
-function flipCard(word, lang) {
-  const back = h("span", { class: "face back", lang, "aria-hidden": "true" }, word.meaning);
-  const front = h(
-    "span",
-    { class: "face front" },
-    h("span", { class: "term", lang: "en" }, word.term),
-    h("small", {}, t("whatMeans")),
-  );
+/** A word sealed in the blister pack. Pressing it pops the capsule and shows the meaning. */
+function capsule(word, lang) {
+  const meaning = h("span", { class: "meaning", lang, "aria-hidden": "true" }, word.meaning);
   const button = h(
     "button",
-    { type: "button", class: "flip", "aria-pressed": "false" },
-    h("span", { class: "flip-inner" }, front, back),
+    { type: "button", "aria-expanded": "false" },
+    h(
+      "span",
+      { class: "seal", "aria-hidden": "true" },
+      h("span", { class: "torn" }),
+      h("span", { class: "dome" }, h("span", { class: "cap" }, h("i"), h("i"))),
+    ),
+    h("span", { class: "term", lang: "en" }, word.term),
+    h("span", { class: "press" }, t("pressToPop")),
+    meaning,
   );
   button.addEventListener("click", () => {
-    const turned = button.getAttribute("aria-pressed") !== "true";
-    button.setAttribute("aria-pressed", String(turned));
-    back.setAttribute("aria-hidden", String(!turned));
+    const popped = button.getAttribute("aria-expanded") !== "true";
+    button.setAttribute("aria-expanded", String(popped));
+    meaning.setAttribute("aria-hidden", String(!popped));
   });
   return button;
 }
@@ -249,7 +207,16 @@ async function copyQuestions() {
 
 function forDoctor(data, lang, language) {
   return card(
-    h("h2", {}, t("askDoctor")),
+    "card-doctor",
+    [
+      h(
+        "div",
+        { class: "rx-title" },
+        h("span", { class: "rx-sign", "aria-hidden": "true" }, "Rx"),
+        h("div", {}, h("h2", {}, t("askDoctor")), h("small", {}, t("tickOff"))),
+      ),
+      h("button", { type: "button", class: "button", id: "copy-questions", onclick: copyQuestions }, t("copyList")),
+    ],
     data.doctor_questions.map((question) => question.text),
     language,
     h(
@@ -268,12 +235,14 @@ function forDoctor(data, lang, language) {
         ),
       ),
     ),
+    h("p", { class: "signature", "aria-hidden": "true" }, "MedEase"),
     h(
       "div",
       { class: "actions" },
-      h("button", { type: "button", class: "button", onclick: copyQuestions }, t("copyList")),
+      h("button", { type: "button", class: "button", onclick: () => shareOnWhatsApp(data) }, t("shareWhatsApp")),
       h("button", { type: "button", class: "button", onclick: () => printSheet(data, language) }, t("printSheet")),
     ),
+    h("p", { class: "notice" }, t("shareHelp")),
   );
 }
 
@@ -284,10 +253,11 @@ export function renderResult(data, language, extra) {
     stoodOut(data, lang, language),
     data.words.length > 0 &&
       card(
-        h("h2", {}, t("words")),
+        "card-words",
+        [h("h2", {}, t("words")), h("p", { class: "hand" }, t("pressPill"))],
         data.words.map((w) => `${w.term}: ${w.meaning}`),
         language,
-        h("div", { class: "flips" }, data.words.map((word) => flipCard(word, lang))),
+        h("div", { class: "blister" }, data.words.map((word) => capsule(word, lang))),
       ),
     data.doctor_questions.length > 0 && forDoctor(data, lang, language),
   ].filter(Boolean);
@@ -295,7 +265,7 @@ export function renderResult(data, language, extra) {
   return cards;
 }
 
-/** Let the dots travel from the left edge once the cards are on the page. */
+/** Let the capsules slide from the left edge once the cards are on the page. */
 export function settleRanges() {
   requestAnimationFrame(() =>
     requestAnimationFrame(() => {

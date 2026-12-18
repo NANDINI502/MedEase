@@ -1,0 +1,139 @@
+{
+  "analysis": {
+    "is_medical_report": true,
+    "title": "Chest X-ray Report",
+    "key_points": [
+      {
+        "text": "Heart ya lungs mein koi acute problem nahi dikhi.",
+        "lines": [
+          12
+        ]
+      },
+      {
+        "text": "Right upper zone mein 4 mm ka calcified nodule hai. Report ke mutabik yeh likely purana, theek ho chuka granuloma hai aur dikhne mein benign hai.",
+        "lines": [
+          8,
+          13
+        ]
+      },
+      {
+        "text": "Agar purane X-ray available hon, to unse compare karne ki salah hai.",
+        "lines": [
+          14
+        ]
+      }
+    ],
+    "results": [],
+    "findings": [
+      {
+        "text": "Chest X-ray mein koi focal consolidation, pleural effusion ya pneumothorax nahi dikh raha.",
+        "lines": [
+          7
+        ]
+      },
+      {
+        "text": "Right upper zone mein 4 mm ka calcified nodule dikh raha hai.",
+        "lines": [
+          8
+        ]
+      },
+      {
+        "text": "Heart ka size normal limits mein hai.",
+        "lines": [
+          9
+        ]
+      },
+      {
+        "text": "Thoracic spine mein mild degenerative changes dikh rahe hain.",
+        "lines": [
+          10
+        ]
+      }
+    ],
+    "words": [
+      {
+        "term": "calcified nodule",
+        "meaning": "Chhoti ganth jismein calcium jam gaya ho."
+      },
+      {
+        "term": "granuloma",
+        "meaning": "Sujan se bani chhoti ganth, jo aksar purane infection ke baad reh jaati hai."
+      },
+      {
+        "term": "pleural effusion",
+        "meaning": "Lungs ke aas-paas ki jagah mein paani bharna."
+      },
+      {
+        "term": "pneumothorax",
+        "meaning": "Lung aur chest wall ke beech hawa bharna."
+      },
+      {
+        "term": "degenerative changes",
+        "meaning": "Umar ya istemaal ke saath haddi aur joints ka ghisna."
+      },
+      {
+        "term": "cardiopulmonary",
+        "meaning": "heart aur lungs se sambandhit"
+      }
+    ],
+    "doctor_questions": [
+      {
+        "text": "Kya is nodule ke liye aage koi test zaroori hai?",
+        "lines": [
+          13
+        ]
+      },
+      {
+        "text": "Compare karne ke liye mujhe kaunse purane X-ray laane chahiye?",
+        "lines": [
+          14
+        ]
+      },
+      {
+        "text": "Spine ke in halke changes ka mere liye kya matlab hai?",
+        "lines": [
+          10
+        ]
+      },
+      {
+        "text": "2 hafte ki khansi ki wajah kya ho sakti hai?",
+        "lines": [
+          5,
+          12
+        ]
+      }
+    ],
+    "suggested_questions": [
+      "X-ray mein kya dekha gaya?",
+      "Calcified nodule ka size kya hai?",
+      "Kya pleural effusion hai?"
+    ]
+  },
+  "answers": {
+    "X-ray mein kya dekha gaya?": {
+      "status": "answered",
+      "text": "X-ray mein koi focal consolidation, pleural effusion ya pneumothorax nahi dikha, heart size normal hai, thoracic spine mein mild degenerative changes hain, aur right upper zone mein 4 mm ka calcified nodule hai jo likely old healed granuloma aur benign in appearance hai.",
+      "lines": [
+        7,
+        8,
+        9,
+        10,
+        13
+      ]
+    },
+    "Calcified nodule ka size kya hai?": {
+      "status": "answered",
+      "text": "Calcified nodule ka size 4 mm hai.",
+      "lines": [
+        8
+      ]
+    },
+    "Kya pleural effusion hai?": {
+      "status": "answered",
+      "text": "Report ke mutabik pleural effusion nahi hai.",
+      "lines": [
+        7
+      ]
+    }
+  }
+}

@@ -4,7 +4,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from app import config
 
-Language = Literal["en", "hi", "hinglish"]
+Language = Literal["en", "hi", "hinglish", "mr", "ta", "bn"]
 
 
 class Strict(BaseModel):
@@ -52,6 +52,11 @@ class Answer(Strict):
 class AnalyzeRequest(Strict):
     text: str = Field(max_length=config.MAX_INPUT_CHARS)
     language: Language
+
+
+class CompareRequest(Strict):
+    before: str = Field(max_length=config.MAX_INPUT_CHARS)
+    now: str = Field(max_length=config.MAX_INPUT_CHARS)
 
 
 class Turn(Strict):

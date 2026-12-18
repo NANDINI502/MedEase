@@ -1,0 +1,264 @@
+{
+  "analysis": {
+    "is_medical_report": true,
+    "title": "Complete Blood Count and Iron Studies",
+    "key_points": [
+      {
+        "text": "আপনার লাল রক্তকণিকা আকারে ছোট এবং রঙে ফিকে।",
+        "lines": [
+          18
+        ]
+      },
+      {
+        "text": "রিপোর্ট বলছে, এই ফলগুলো আয়রনের ঘাটতিজনিত অ্যানিমিয়ার ইঙ্গিত দেয়।",
+        "lines": [
+          19
+        ]
+      },
+      {
+        "text": "ফল আপনার উপসর্গের সঙ্গে মিলিয়ে দেখার পরামর্শ দেওয়া হয়েছে। এটি ডাক্তারের কাজ।",
+        "lines": [
+          20
+        ]
+      }
+    ],
+    "results": [
+      {
+        "name": "Haemoglobin",
+        "simple_name": "Haemoglobin",
+        "value": "10.2",
+        "unit": "g/dL",
+        "reference": "12.0 - 15.0",
+        "lab_flag": "L",
+        "what_it_measures": "রক্তে অক্সিজেন বহনকারী হিমোগ্লোবিনের পরিমাণ মাপা হয়।",
+        "lines": [
+          6
+        ]
+      },
+      {
+        "name": "RBC count",
+        "simple_name": "RBC count",
+        "value": "4.4",
+        "unit": "million/uL",
+        "reference": "3.8 - 4.8",
+        "lab_flag": null,
+        "what_it_measures": "রক্তে লাল রক্তকণিকার সংখ্যা নির্ধারণ করা হয়।",
+        "lines": [
+          7
+        ]
+      },
+      {
+        "name": "Haematocrit (PCV)",
+        "simple_name": "Haematocrit (PCV)",
+        "value": "32",
+        "unit": "%",
+        "reference": "36 - 46",
+        "lab_flag": "L",
+        "what_it_measures": "রক্তের মোট আয়তনে লাল রক্তকণিকার শতাংশ মাপা হয়।",
+        "lines": [
+          8
+        ]
+      },
+      {
+        "name": "MCV",
+        "simple_name": "MCV",
+        "value": "72.7",
+        "unit": "fL",
+        "reference": "83 - 101",
+        "lab_flag": "L",
+        "what_it_measures": "একটি লাল রক্তকণিকার গড় আয়তন নির্ণয় করে।",
+        "lines": [
+          9
+        ]
+      },
+      {
+        "name": "MCH",
+        "simple_name": "MCH",
+        "value": "23.2",
+        "unit": "pg",
+        "reference": "27 - 32",
+        "lab_flag": "L",
+        "what_it_measures": "একটি লাল রক্তকণিকায় গড় হিমোগ্লোবিনের পরিমাণ জানায়।",
+        "lines": [
+          10
+        ]
+      },
+      {
+        "name": "MCHC",
+        "simple_name": "MCHC",
+        "value": "31.9",
+        "unit": "g/dL",
+        "reference": "31.5 - 34.5",
+        "lab_flag": null,
+        "what_it_measures": "লাল রক্তকণিকায় হিমোগ্লোবিনের ঘনত্ব মাপা হয়।",
+        "lines": [
+          11
+        ]
+      },
+      {
+        "name": "RDW-CV",
+        "simple_name": "RDW-CV",
+        "value": "16.8",
+        "unit": "%",
+        "reference": "11.6 - 14.0",
+        "lab_flag": "H",
+        "what_it_measures": "লাল রক্তকণিকার আকারের বৈচিত্র্য নির্ধারণ করে।",
+        "lines": [
+          12
+        ]
+      },
+      {
+        "name": "Total WBC count",
+        "simple_name": "Total WBC count",
+        "value": "7,200",
+        "unit": "/uL",
+        "reference": "4,000 - 10,000",
+        "lab_flag": null,
+        "what_it_measures": "সাদা রক্তকণিকার মোট সংখ্যা মাপা হয়।",
+        "lines": [
+          13
+        ]
+      },
+      {
+        "name": "Platelet count",
+        "simple_name": "Platelet count",
+        "value": "3,10,000",
+        "unit": "/uL",
+        "reference": "1,50,000 - 4,10,000",
+        "lab_flag": null,
+        "what_it_measures": "রক্ত জমাট বাঁধার জন্য দায়ী প্লেটলেটের সংখ্যা নির্ণয় করা হয়।",
+        "lines": [
+          14
+        ]
+      },
+      {
+        "name": "Serum ferritin",
+        "simple_name": "Serum ferritin",
+        "value": "8",
+        "unit": "ng/mL",
+        "reference": "13 - 150",
+        "lab_flag": "L",
+        "what_it_measures": "শরীরে লৌহের সংরক্ষণ পরিমাণের সূচক ফেরিটিনের মাত্রা মাপা হয়।",
+        "lines": [
+          15
+        ]
+      },
+      {
+        "name": "Vitamin B12",
+        "simple_name": "Vitamin B12",
+        "value": "412",
+        "unit": "pg/mL",
+        "reference": "197 - 771",
+        "lab_flag": null,
+        "what_it_measures": "রক্তে ভিটামিন B12 কতটা আছে, তা দেখায়।",
+        "lines": [
+          16
+        ]
+      }
+    ],
+    "findings": [
+      {
+        "text": "লাল কোষ মাইক্রোসাইটিক ও হাইপোক্রোমিক। এটি আয়রনের ঘাটতিজনিত অ্যানিমিয়ার ইঙ্গিত দেয়।",
+        "lines": [
+          18,
+          19
+        ]
+      }
+    ],
+    "words": [
+      {
+        "term": "microcytic",
+        "meaning": "কোষের আকার ছোট হওয়া"
+      },
+      {
+        "term": "hypochromic",
+        "meaning": "কোষের রঙ হালকা, হিমোগ্লোবিন কম"
+      },
+      {
+        "term": "ferritin",
+        "meaning": "শরীরে লৌহের সংরক্ষণ সূচক"
+      },
+      {
+        "term": "anaemia",
+        "meaning": "রক্তে হিমোগ্লোবিন কমে যাওয়া"
+      },
+      {
+        "term": "haematocrit",
+        "meaning": "রক্তে লাল কোষের শতাংশ"
+      },
+      {
+        "term": "MCV",
+        "meaning": "একটি লাল কোষের গড় আয়তন"
+      },
+      {
+        "term": "RDW-CV",
+        "meaning": "লাল কোষের আকারের বৈচিত্র্য"
+      },
+      {
+        "term": "platelet",
+        "meaning": "রক্ত জমাট বাঁধার জন্য দায়ী কোষ"
+      }
+    ],
+    "doctor_questions": [
+      {
+        "text": "হিমোগ্লোবিনের মান কম, এর কারণ কী হতে পারে?",
+        "lines": [
+          6
+        ]
+      },
+      {
+        "text": "RDW-CV বেশি হওয়ার মানে কী?",
+        "lines": [
+          12
+        ]
+      },
+      {
+        "text": "ফেরিটিনের কম মান কি আয়রনের ঘাটতির সঙ্গে যুক্ত?",
+        "lines": [
+          15
+        ]
+      },
+      {
+        "text": "লাল কোষ ছোট ও ফিকে হওয়ার মানে কী?",
+        "lines": [
+          18,
+          19
+        ]
+      },
+      {
+        "text": "আমার কোন উপসর্গগুলো এই রিপোর্টের সঙ্গে মিলিয়ে দেখা দরকার?",
+        "lines": [
+          20
+        ]
+      }
+    ],
+    "suggested_questions": [
+      "হিমোগ্লোবিনের রেফারেন্স রেঞ্জ কত?",
+      "ফেরিটিনের লো মান কী নির্দেশ করে?",
+      "মাইক্রোসাইটিক কী?"
+    ]
+  },
+  "answers": {
+    "হিমোগ্লোবিনের রেফারেন্স রেঞ্জ কত?": {
+      "status": "answered",
+      "text": "হিমোগ্লোবিনের রেফারেন্স রেঞ্জ 12.0 থেকে 15.0 g/dL।",
+      "lines": [
+        6
+      ]
+    },
+    "ফেরিটিনের লো মান কী নির্দেশ করে?": {
+      "status": "needs_doctor",
+      "text": "রিপোর্টে ফেরিটিনের মান 8 ng/mL, যা রেফারেন্স রেঞ্জের নিচে (13‑150) এবং ‘L’ হিসেবে চিহ্নিত; এটি লো ফেরিটিনের অর্থ হতে পারে, তবে সঠিক ব্যাখ্যা ও পরবর্তী পদক্ষেপের জন্য আপনার ডাক্তারকে পরামর্শ করুন।",
+      "lines": [
+        15
+      ]
+    },
+    "মাইক্রোসাইটিক কী?": {
+      "status": "word_meaning",
+      "text": "মাইক্রোসাইটিক মানে লাল রক্তকণিকা ছোট আকারের হওয়া।",
+      "lines": [
+        18
+      ]
+    }
+  }
+}

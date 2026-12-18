@@ -1,0 +1,256 @@
+{
+  "analysis": {
+    "is_medical_report": true,
+    "title": "Complete Blood Count and Iron Studies",
+    "key_points": [
+      {
+        "text": "உங்கள் சிவப்பு இரத்த அணுக்கள் அளவில் சிறியதாகவும் (microcytic) நிறம் மங்கியதாகவும் (hypochromic) உள்ளன.",
+        "lines": [
+          18
+        ]
+      },
+      {
+        "text": "இது இரும்புச்சத்துக் குறைபாட்டால் வரும் இரத்தசோகையைச் சுட்டுவதாக அறிக்கை சொல்கிறது.",
+        "lines": [
+          19
+        ]
+      },
+      {
+        "text": "இந்த முடிவுகளை உங்கள் உடல்நிலையுடன் சேர்த்துப் பார்க்க அறிக்கை பரிந்துரைக்கிறது. அதை மருத்துவர் செய்வார்.",
+        "lines": [
+          20
+        ]
+      }
+    ],
+    "results": [
+      {
+        "name": "Haemoglobin",
+        "simple_name": "Haemoglobin",
+        "value": "10.2",
+        "unit": "g/dL",
+        "reference": "12.0 - 15.0",
+        "lab_flag": "L",
+        "what_it_measures": "இரத்தத்தில் ஆக்ஸிஜன் எடுத்துச் செல்லும் ஹீமோகுளோபின் அளவை காட்டும்.",
+        "lines": [
+          6
+        ]
+      },
+      {
+        "name": "RBC count",
+        "simple_name": "RBC count",
+        "value": "4.4",
+        "unit": "million/uL",
+        "reference": "3.8 - 4.8",
+        "lab_flag": null,
+        "what_it_measures": "ஒரு மைக்ரோலிட்டரில் உள்ள சிவப்பு இரத்த அணுக்களின் எண்ணிக்கையை அளவிடும்.",
+        "lines": [
+          7
+        ]
+      },
+      {
+        "name": "Haematocrit (PCV)",
+        "simple_name": "Haematocrit (PCV)",
+        "value": "32",
+        "unit": "%",
+        "reference": "36 - 46",
+        "lab_flag": "L",
+        "what_it_measures": "மொத்த இரத்தத்தின் எவ்வளவு பகுதி சிவப்பு அணுக்களால் ஆனது என்பதை காட்டும்.",
+        "lines": [
+          8
+        ]
+      },
+      {
+        "name": "MCV",
+        "simple_name": "MCV",
+        "value": "72.7",
+        "unit": "fL",
+        "reference": "83 - 101",
+        "lab_flag": "L",
+        "what_it_measures": "சிவப்பு அணுக்களின் சராசரி அளவைக் காட்டும்.",
+        "lines": [
+          9
+        ]
+      },
+      {
+        "name": "MCH",
+        "simple_name": "MCH",
+        "value": "23.2",
+        "unit": "pg",
+        "reference": "27 - 32",
+        "lab_flag": "L",
+        "what_it_measures": "ஒவ்வொரு சிவப்பு அணுவிலும் உள்ள ஹீமோகுளோபினின் சராசரி அளவைக் காட்டும்.",
+        "lines": [
+          10
+        ]
+      },
+      {
+        "name": "MCHC",
+        "simple_name": "MCHC",
+        "value": "31.9",
+        "unit": "g/dL",
+        "reference": "31.5 - 34.5",
+        "lab_flag": null,
+        "what_it_measures": "சிவப்பு அணுக்களில் ஹீமோகுளோபினின் செறிவைக் காட்டும்.",
+        "lines": [
+          11
+        ]
+      },
+      {
+        "name": "RDW-CV",
+        "simple_name": "RDW-CV",
+        "value": "16.8",
+        "unit": "%",
+        "reference": "11.6 - 14.0",
+        "lab_flag": "H",
+        "what_it_measures": "சிவப்பு அணுக்களின் அளவில் உள்ள வேறுபாட்டைக் காட்டும்.",
+        "lines": [
+          12
+        ]
+      },
+      {
+        "name": "Total WBC count",
+        "simple_name": "Total WBC count",
+        "value": "7,200",
+        "unit": "/uL",
+        "reference": "4,000 - 10,000",
+        "lab_flag": null,
+        "what_it_measures": "ஒரு மைக்ரோலிட்டரில் உள்ள வெள்ளை இரத்த அணுக்களின் மொத்த எண்ணிக்கையை அளவிடும்.",
+        "lines": [
+          13
+        ]
+      },
+      {
+        "name": "Platelet count",
+        "simple_name": "Platelet count",
+        "value": "3,10,000",
+        "unit": "/uL",
+        "reference": "1,50,000 - 4,10,000",
+        "lab_flag": null,
+        "what_it_measures": "இரத்தம் உறைய உதவும் தட்டணுக்களின் எண்ணிக்கையைக் காட்டும்.",
+        "lines": [
+          14
+        ]
+      },
+      {
+        "name": "Serum ferritin",
+        "simple_name": "Serum ferritin",
+        "value": "8",
+        "unit": "ng/mL",
+        "reference": "13 - 150",
+        "lab_flag": "L",
+        "what_it_measures": "உடலில் சேமிக்கப்பட்ட இரும்பின் அளவை பிரதிபலிக்கும்.",
+        "lines": [
+          15
+        ]
+      },
+      {
+        "name": "Vitamin B12",
+        "simple_name": "Vitamin B12",
+        "value": "412",
+        "unit": "pg/mL",
+        "reference": "197 - 771",
+        "lab_flag": null,
+        "what_it_measures": "இரத்தத்தில் Vitamin B12 எவ்வளவு உள்ளது என்பதைக் காட்டும்.",
+        "lines": [
+          16
+        ]
+      }
+    ],
+    "findings": [],
+    "words": [
+      {
+        "term": "microcytic",
+        "meaning": "சிறிய அளவிலான சிவப்பு இரத்த அணுக்கள்"
+      },
+      {
+        "term": "hypochromic",
+        "meaning": "நிறம் குறைந்த சிவப்பு இரத்த அணுக்கள்"
+      },
+      {
+        "term": "anaemia",
+        "meaning": "இரத்தத்தில் ஹீமோகுளோபின் குறைவு"
+      },
+      {
+        "term": "ferritin",
+        "meaning": "இரும்பு சேமிப்பு புரதம்"
+      },
+      {
+        "term": "RDW-CV",
+        "meaning": "சிவப்பு அணுக்களின் அளவு வேறுபாட்டின் சதவீதம்"
+      },
+      {
+        "term": "MCV",
+        "meaning": "சிவப்பு அணுக்களின் சராசரி அளவு"
+      },
+      {
+        "term": "MCH",
+        "meaning": "ஒவ்வொரு சிவப்பு அணுவின் ஹீமோகுளோபின் அளவு"
+      },
+      {
+        "term": "MCHC",
+        "meaning": "சிவப்பு அணுக்களின் ஹீமோகுளோபின் செறிவு"
+      }
+    ],
+    "doctor_questions": [
+      {
+        "text": "Haemoglobin மதிப்பு குறைவாக இருப்பதற்குக் காரணம் என்ன?",
+        "lines": [
+          6
+        ]
+      },
+      {
+        "text": "MCV, MCH இரண்டும் குறைவாக இருப்பது எதைக் குறிக்கிறது?",
+        "lines": [
+          9,
+          10
+        ]
+      },
+      {
+        "text": "RDW-CV அதிகமாக இருப்பதன் பொருள் என்ன?",
+        "lines": [
+          12
+        ]
+      },
+      {
+        "text": "Serum ferritin குறைவாக இருப்பது என்ன சொல்கிறது?",
+        "lines": [
+          15
+        ]
+      },
+      {
+        "text": "என் உடலில் உள்ள எந்த அறிகுறிகளை இந்த அறிக்கையுடன் சேர்த்துப் பார்க்க வேண்டும்?",
+        "lines": [
+          20
+        ]
+      }
+    ],
+    "suggested_questions": [
+      "Haemoglobin மதிப்பு என்ன?",
+      "Iron deficiency anaemia என்று என்ன அர்த்தம்?",
+      "Ferritin என்ன அளவுக்கு குறைவு?"
+    ]
+  },
+  "answers": {
+    "Haemoglobin மதிப்பு என்ன?": {
+      "status": "answered",
+      "text": "Haemoglobin 10.2 g/dL.",
+      "lines": [
+        6
+      ]
+    },
+    "Iron deficiency anaemia என்று என்ன அர்த்தம்?": {
+      "status": "word_meaning",
+      "text": "Iron deficiency anaemia என்பது இரும்பு குறைவால் ஏற்படும் இரத்தசோகை, அதில் சிவப்பு இரத்த அணுக்கள் சிறியதாகவும், நிறம் மங்கியதாகவும் இருக்கும்.",
+      "lines": [
+        19
+      ]
+    },
+    "Ferritin என்ன அளவுக்கு குறைவு?": {
+      "status": "answered",
+      "text": "Ferritin 8 ng/mL, இது குறைந்த அளவு (Reference 13‑150).",
+      "lines": [
+        15
+      ]
+    }
+  }
+}

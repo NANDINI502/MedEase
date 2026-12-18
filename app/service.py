@@ -1,17 +1,28 @@
 import re
 
-from app import checks, config, llm, prompts
+from app import checks, claims, config, llm, prompts
 from app.extract import split_parts, to_lines
 from app.schemas import Answer, AnalyzeRequest, AskRequest, ReportAnalysis
+from app.text import STRAY_SCRIPT, appears, unsupported_numbers
 
 ANALYSIS_TOKENS = 4000
 ANSWER_TOKENS = 900
+
+SCRIPT = {
+    "hi": re.compile(r"[\u0900-\u097f]"),
+    "mr": re.compile(r"[\u0900-\u097f]"),
+    "ta": re.compile(r"[\u0b80-\u0bff]"),
+    "bn": re.compile(r"[\u0980-\u09ff]"),
+}
 
 # Words in a "what does X mean?" question that are not the X.
 FILLER = set(
     "what does mean means meaning word term this that report the are was about "
     "matlab kya hai hota hoti yeh woh say says".split()
 )
+
+# "(line 5)" in an answer repeats its citation, and 5 would be taken for a result.
+LINE_REFERENCE = re.compile(r"\s*\((?:see )?(?:lines?|लाइन|ओळ|வரி|লাইন) \d[\d, &-]*(?:and \d+)?\)", re.IGNORECASE)
 
 
 class ReportError(Exception):
@@ -38,7 +49,23 @@ def run_analysis(request: AnalyzeRequest) -> ReportAnalysis:
     user = prompts.numbered(report_lines(request.text))
     if request.language != "en":
         user += f"\n\n{prompts.LANGUAGE_REMINDERS[request.language]}"
-    return llm.call(system, user, ReportAnalysis, ANALYSIS_TOKENS)
+    analysis = llm.call(system, user, ReportAnalysis, ANALYSIS_TOKENS)
+    if in_language(analysis, request.language):
+        return analysis
+    try:
+        retry = f"{user}\n\nYour last reply was in English. Write every sentence in the language asked for."
+        return llm.call(system, retry, ReportAnalysis, ANALYSIS_TOKENS)
+    except llm.LLMError:
+        return analysis  # Correct but untranslated is better than nothing.
+
+
+def in_language(analysis: ReportAnalysis, language: str) -> bool:
+    """Whether most sentences use the script of the language. Hinglish shares its script with English."""
+    script = SCRIPT.get(language)
+    sentences = [item.text for item in analysis.key_points + analysis.findings + analysis.doctor_questions]
+    if script is None or not sentences:
+        return True
+    return sum(script.search(text) is not None for text in sentences) * 2 > len(sentences)
 
 
 def analysis_response(analysis: ReportAnalysis, text: str) -> dict:
@@ -58,14 +85,19 @@ def run_answer(request: AskRequest) -> tuple[Answer, dict]:
         user += f"\n\nEarlier questions, for context only, not a source of facts:\n{earlier}"
     user += f"\n\n<question>\n{request.question}\n</question>"
 
-    answer = llm.call(system, user, Answer, ANSWER_TOKENS)
-    if problems := answer_problems(answer, lines):
+    answer = ask_model(system, user)
+    if problems := answer_problems(answer, lines, request.question):
         retry = f"{user}\n\nYour last answer was rejected. {problems} Answer again."
-        answer = llm.call(system, retry, Answer, ANSWER_TOKENS)
+        answer = ask_model(system, retry)
     return answer, settle_answer(answer, lines, request)
 
 
-def answer_problems(answer: Answer, lines: list[str]) -> str:
+def ask_model(system: str, user: str) -> Answer:
+    answer = llm.call(system, user, Answer, ANSWER_TOKENS)
+    return answer.model_copy(update={"text": LINE_REFERENCE.sub("", answer.text)})
+
+
+def answer_problems(answer: Answer, lines: list[str], question: str) -> str:
     if answer.status == "not_in_report":
         return ""
     cited = checks.valid_lines(answer.lines, lines)
@@ -73,15 +105,24 @@ def answer_problems(answer: Answer, lines: list[str]) -> str:
     if missing := sorted(set(answer.lines) - set(cited)):
         problems.append(f"Lines {missing} do not exist.")
     sources = [lines[number - 1] for number in cited]
-    if numbers := checks.unsupported_numbers(answer.text, sources):
+    if numbers := unsupported_numbers(answer.text, sources):
         problems.append(f"The numbers {', '.join(numbers)} are not in the lines you cited.")
+    # The general meaning of a word may say "higher than usual" about no result in particular.
+    if answer.status != "word_meaning" and claims.unsupported_directions(answer.text, sources):
+        problems.append("The lines you cited do not show the high, low or normal that you state.")
+    if STRAY_SCRIPT.search(answer.text):
+        problems.append("Your answer mixes in another script.")
+    if claims.suggests_medicine(answer.text, [*lines, question]):
+        problems.append("Do not suggest any medicine, supplement or dose.")
     return " ".join(problems)
 
 
 def settle_answer(answer: Answer, lines: list[str], request: AskRequest) -> dict:
     cited = checks.valid_lines(answer.lines, lines)
     status, text = answer.status, answer.text
-    if answer_problems(answer, lines):
+    if status != "not_in_report" and claims.suggests_medicine(text, [*lines, request.question]):
+        status, text, cited = "needs_doctor", prompts.NO_MEDICINE[request.language], []
+    elif answer_problems(answer, lines, request.question):
         status, text = "unconfirmed", prompts.UNCONFIRMED[request.language]
         if cited:
             text += f" {prompts.THESE_LINES[request.language]}"
@@ -109,6 +150,6 @@ def word_in_report(question: str, cited: list[int], lines: list[str]) -> tuple[b
     matches = [
         number
         for number, line in enumerate(lines, 1)
-        if any(checks.appears(term, line) for term in terms)
+        if any(appears(term, line) for term in terms)
     ]
     return bool(matches), cited or matches[:3]

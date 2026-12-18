@@ -1,5 +1,6 @@
 import * as api from "./api.js";
 import { jump } from "./cite.js";
+import { setUpDictation, stopDictation } from "./dictate.js";
 import { $, h, reducedMotion } from "./dom.js";
 import { HTML_LANG, language, t } from "./i18n.js";
 import { problemBox } from "./problem.js";
@@ -14,12 +15,18 @@ export function setUrgentPattern(pattern) {
   urgentPattern = new RegExp(pattern, "i");
 }
 
+/** The first bubble, kept in the language of the page until something is asked. */
+export function greet() {
+  if (history.length || busy) return;
+  $("#thread").replaceChildren(h("p", { class: "bubble answer" }, t("greeting")));
+}
+
 export function startAsking(text, partial) {
   session += 1;
   busy = false;
   report = { text, partial };
   history = [];
-  $("#thread").replaceChildren();
+  greet();
   $("#question").value = "";
   $("#ask").hidden = false;
 }
@@ -27,6 +34,7 @@ export function startAsking(text, partial) {
 export function stopAsking() {
   session += 1;
   report = null;
+  stopDictation();
   $("#ask").hidden = true;
 }
 
@@ -40,13 +48,10 @@ export function showSuggestions(questions, resultLanguage) {
 
 const urgentNote = () => h("div", { class: "callout", role: "alert" }, h("p", {}, h("strong", {}, t("urgent"))));
 
-const waiting = () =>
-  h(
-    "div",
-    { class: "bubble answer" },
-    h("span", { class: "visually-hidden" }, t("checkingAnswer")),
-    h("span", { class: "dots", "aria-hidden": "true" }, h("i"), h("i"), h("i")),
-  );
+function waiting() {
+  const blip = $("#blip").content.cloneNode(true);
+  return h("div", { class: "bubble answer" }, h("span", { class: "visually-hidden" }, t("checkingAnswer")), blip);
+}
 
 function answerBubble(result, lang) {
   const missing = result.status === "not_in_report";
@@ -77,6 +82,7 @@ async function submit(question) {
   question = question.trim();
   if (!question || !report || busy) return;
   busy = true;
+  stopDictation();
   const asked = session;
   const answerLanguage = language();
   const urgent = urgentPattern?.test(question.replace(/[‘’]/g, "'").replace(/\s+/g, " "));
@@ -115,6 +121,7 @@ async function submit(question) {
 }
 
 export function setUpAsk() {
+  setUpDictation();
   $("#ask-form").addEventListener("submit", (event) => {
     event.preventDefault();
     submit($("#question").value);

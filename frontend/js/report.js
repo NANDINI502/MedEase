@@ -1,4 +1,4 @@
-// The report sheet: ruled lines, highlighted words, sticky notes, and jumping to a cited line.
+// The report sheet: numbered lines, highlighted words, sticky notes, and jumping to a cited line.
 import { $, h, reducedMotion, vars } from "./dom.js";
 import { HTML_LANG, language, t } from "./i18n.js";
 
@@ -17,19 +17,19 @@ function openNote(mark, word) {
   const same = note?.mark === mark;
   closeNote();
   if (same) return;
-  const sheet = $("#sheet");
   const node = h(
     "div",
-    { class: "sticky-note", role: "status" },
+    { class: "sticky-note", role: "status", lang: HTML_LANG[word.language] },
     h("strong", { lang: "en" }, word.term),
-    h("p", { class: "hand", lang: HTML_LANG[word.language] }, word.meaning),
+    word.meaning,
   );
-  sheet.append(node);
+  // It lies on the page itself, because the sheet would cut it off at its edge.
+  document.body.append(node);
   const at = mark.getClientRects()[0];
-  const box = sheet.getBoundingClientRect();
-  const left = Math.min(Math.max(at.left - box.left, 8), box.width - node.offsetWidth - 8);
-  node.style.left = `${left}px`;
-  node.style.top = `${at.bottom - box.top + 6}px`;
+  const widest = document.documentElement.clientWidth - node.offsetWidth - 12;
+  node.style.left = `${Math.max(12, Math.min(at.left, widest)) + scrollX}px`;
+  node.style.top = `${at.bottom + scrollY + 12}px`;
+  $("#sheet-note").textContent = t("keepGoing");
   mark.setAttribute("aria-expanded", "true");
   note = { node, mark };
 }
@@ -75,7 +75,7 @@ export function showReport(lines, words = [], wordLanguage = language()) {
     ),
   );
   const marks = [...document.querySelectorAll("#report mark")];
-  marks.forEach((mark, index) => vars(mark, { wait: `${400 + index * 110}ms` }));
+  marks.forEach((mark, index) => vars(mark, { wait: `${500 + index * 110}ms` }));
   requestAnimationFrame(() => requestAnimationFrame(() => marks.forEach((mark) => mark.classList.add("on"))));
 }
 
@@ -100,7 +100,7 @@ export function jumpTo(numbers) {
 
   const sheet = $("#sheet");
   const { top, bottom } = sheet.getBoundingClientRect();
-  if (top < 64 || bottom > innerHeight) sheet.scrollIntoView({ block: "start", behavior });
+  if (top < 62 || bottom > innerHeight) sheet.scrollIntoView({ block: "start", behavior });
   for (const row of rows) {
     row.classList.remove("flash");
     void row.offsetWidth;
@@ -110,6 +110,8 @@ export function jumpTo(numbers) {
 
 export function setUpSheet() {
   $("#sheet-scroll").addEventListener("scroll", () => closeNote());
+  // Beside the results the sheet stays put while the page scrolls, so the note would drift off its word.
+  addEventListener("scroll", () => matchMedia("(min-width: 980px)").matches && closeNote());
   document.addEventListener("click", (event) => {
     if (note && !note.node.contains(event.target) && !event.target.closest("mark.t")) closeNote();
   });

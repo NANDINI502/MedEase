@@ -1,0 +1,49 @@
+# Generic names, then common Indian brand names. Anything that is also a lab test
+# (iron, calcium, vitamin D, folic acid, thyroxine) is left out on purpose.
+abacavir aceclofenac acenocoumarol acetazolamide aciclovir acyclovir adrenaline albendazole
+allopurinol alprazolam ambroxol amikacin aminophylline amiodarone amitriptyline amlodipine
+amoxicillin amoxycillin amphotericin ampicillin anastrozole apixaban aripiprazole artemether
+artesunate ascorbic aspirin atenolol atorvastatin atropine azathioprine azithromycin baclofen
+beclomethasone benzathine betahistine betamethasone bicalutamide bisacodyl bisoprolol bleomycin
+bromhexine budesonide buprenorphine cabergoline calcitriol capecitabine carbamazepine carbimazole
+carboplatin carvedilol cefadroxil cefazolin cefixime cefotaxime cefpodoxime ceftazidime
+ceftriaxone cefuroxime cephalexin cetirizine chloramphenicol chlordiazepoxide chlorhexidine
+chloroquine chlorpheniramine chlorthalidone cholecalciferol cilnidipine ciprofloxacin cisplatin
+citalopram clarithromycin clindamycin clobazam clobetasol clomiphene clonazepam clonidine
+clopidogrel clotrimazole clozapine codeine colchicine cotrimoxazole cyanocobalamin
+cyclophosphamide cyclosporine dabigatran dapagliflozin dapsone deferasirox deflazacort
+desloratadine dexamethasone dextromethorphan diazepam diclofenac dicyclomine digoxin diltiazem
+diphenhydramine disulfiram divalproex dobutamine domperidone donepezil dopamine doxofylline
+doxorubicin doxycycline drotaverine duloxetine dutasteride dydrogesterone efavirenz empagliflozin
+enalapril enoxaparin eplerenone erythromycin erythropoietin escitalopram esomeprazole
+ethambutol etizolam etoricoxib ezetimibe famotidine febuxostat fenofibrate fentanyl ferrous
+fexofenadine finasteride fluconazole flunarizine fluoxetine fluticasone formoterol furosemide
+gabapentin gentamicin glibenclamide gliclazide glimepiride glipizide glycopyrronium griseofulvin
+haloperidol heparin hydrochlorothiazide hydrocortisone hydroxychloroquine hydroxyurea hydroxyzine
+ibuprofen imatinib imipramine indapamide indomethacin insulin ipratropium isoniazid
+isosorbide isotretinoin itraconazole ivabradine ivermectin ketoconazole ketorolac labetalol
+lactulose lamivudine lamotrigine lansoprazole leflunomide letrozole levetiracetam
+levocetirizine levofloxacin levothyroxine lignocaine linagliptin linezolid liraglutide lisinopril
+loperamide loratadine lorazepam losartan lithium mannitol mebendazole mebeverine meclizine
+mefenamic meloxicam memantine mercaptopurine meropenem mesalamine metformin methotrexate
+methylcobalamin methyldopa methylprednisolone metoclopramide metolazone metoprolol metronidazole
+miconazole midazolam minoxidil mirtazapine misoprostol montelukast morphine moxifloxacin
+mupirocin mycophenolate naproxen nebivolol nicorandil nifedipine nimesulide nitrofurantoin
+nitroglycerin norethisterone norfloxacin ofloxacin olanzapine olmesartan omeprazole ondansetron
+orlistat ornidazole oseltamivir oxcarbazepine oxytocin paclitaxel pantoprazole paracetamol
+paroxetine penicillin phenobarbitone phenytoin pheniramine pioglitazone piracetam piroxicam
+prasugrel praziquantel prazosin prednisolone prednisone pregabalin primaquine progesterone
+promethazine propranolol propylthiouracil pyrazinamide quetiapine quinine rabeprazole raloxifene
+ramipril ranitidine repaglinide ribavirin rifampicin rifaximin risperidone rivaroxaban
+rosuvastatin roxithromycin sacubitril salbutamol salmeterol saxagliptin secnidazole semaglutide
+sertraline sevelamer sildenafil simvastatin sitagliptin sofosbuvir spironolactone streptomycin
+sucralfate sulfasalazine sumatriptan tacrolimus tadalafil tamoxifen tamsulosin telmisartan
+teneligliptin tenofovir terbinafine teriparatide theophylline thiocolchicoside ticagrelor
+timolol tinidazole tiotropium tizanidine tolvaptan topiramate torsemide tramadol tranexamic
+trihexyphenidyl ursodeoxycholic valacyclovir valproate valsartan vancomycin venlafaxine
+verapamil vildagliptin voglibose warfarin zidovudine zolpidem zoledronic
+
+allegra augmentin azithral betadine brufen calpol cheston combiflam crocin cypon dexorange digene
+disprin dolo duphaston ecosprin electral eltroxin gelusil glycomet janumet lantus liv52 livogen
+meftal montair neurobion omez orofer pantocid pan40 polybion rantac revital saridon shelcal
+sinarest sumo telma thyronorm ultracet volini voveran wysolone zerodol zifi zincovit

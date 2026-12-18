@@ -1,0 +1,251 @@
+{
+  "analysis": {
+    "is_medical_report": true,
+    "title": "খালি পেটে সুগার, কোলেস্টেরল ও থাইরয়েড পরীক্ষা",
+    "key_points": [
+      {
+        "text": "খালি পেটে আপনার সুগার 118 mg/dL। এটি ছাপা সীমার চেয়ে বেশি।",
+        "lines": [
+          6
+        ]
+      },
+      {
+        "text": "HbA1c 6.1 %। এই ল্যাবের হিসেবে 5.7 থেকে 6.4 % হলো প্রিডায়াবেটিসের সীমা।",
+        "lines": [
+          7,
+          17
+        ]
+      },
+      {
+        "text": "Total cholesterol, LDL ও Triglycerides ছাপা সীমার চেয়ে বেশি।",
+        "lines": [
+          8,
+          9,
+          11
+        ]
+      },
+      {
+        "text": "Vitamin D 18 ng/mL। এটি ছাপা সীমার চেয়ে কম।",
+        "lines": [
+          14
+        ]
+      },
+      {
+        "text": "ফলগুলো আপনার ডাক্তারকে দেখাতে বলা হয়েছে।",
+        "lines": [
+          18
+        ]
+      }
+    ],
+    "results": [
+      {
+        "name": "Fasting glucose",
+        "simple_name": "Fasting glucose",
+        "value": "118",
+        "unit": "mg/dL",
+        "reference": "70 - 99",
+        "lab_flag": "H",
+        "what_it_measures": "খালি পেটে রক্তে সুগারের পরিমাণ দেখায়।",
+        "lines": [
+          6
+        ]
+      },
+      {
+        "name": "HbA1c",
+        "simple_name": "HbA1c",
+        "value": "6.1",
+        "unit": "%",
+        "reference": "< 5.7",
+        "lab_flag": "H",
+        "what_it_measures": "গত কয়েক মাসের গড় সুগার দেখায়।",
+        "lines": [
+          7
+        ]
+      },
+      {
+        "name": "Total cholesterol",
+        "simple_name": "Total cholesterol",
+        "value": "214",
+        "unit": "mg/dL",
+        "reference": "< 200",
+        "lab_flag": "H",
+        "what_it_measures": "রক্তে মোট কোলেস্টেরল দেখায়।",
+        "lines": [
+          8
+        ]
+      },
+      {
+        "name": "LDL cholesterol",
+        "simple_name": "LDL cholesterol",
+        "value": "138",
+        "unit": "mg/dL",
+        "reference": "< 100",
+        "lab_flag": "H",
+        "what_it_measures": "রক্তনালিতে জমতে পারে এমন কোলেস্টেরল দেখায়।",
+        "lines": [
+          9
+        ]
+      },
+      {
+        "name": "HDL cholesterol",
+        "simple_name": "HDL cholesterol",
+        "value": "44",
+        "unit": "mg/dL",
+        "reference": "> 40",
+        "lab_flag": null,
+        "what_it_measures": "বাড়তি কোলেস্টেরল লিভারে ফিরিয়ে নেয় এমন কোলেস্টেরল দেখায়।",
+        "lines": [
+          10
+        ]
+      },
+      {
+        "name": "Triglycerides",
+        "simple_name": "Triglycerides",
+        "value": "160",
+        "unit": "mg/dL",
+        "reference": "< 150",
+        "lab_flag": "H",
+        "what_it_measures": "রক্তে এক ধরনের চর্বির পরিমাণ দেখায়।",
+        "lines": [
+          11
+        ]
+      },
+      {
+        "name": "TSH",
+        "simple_name": "TSH",
+        "value": "2.8",
+        "unit": "uIU/mL",
+        "reference": "0.4 - 4.0",
+        "lab_flag": null,
+        "what_it_measures": "থাইরয়েডকে কাজ করার সংকেত দেয় এমন হরমোনের পরিমাণ দেখায়।",
+        "lines": [
+          12
+        ]
+      },
+      {
+        "name": "Serum creatinine",
+        "simple_name": "Serum creatinine",
+        "value": "0.9",
+        "unit": "mg/dL",
+        "reference": "0.7 - 1.3",
+        "lab_flag": null,
+        "what_it_measures": "কিডনি কতটা ভালো কাজ করছে তার আন্দাজ দেয়।",
+        "lines": [
+          13
+        ]
+      },
+      {
+        "name": "Vitamin D (25-OH)",
+        "simple_name": "Vitamin D (25-OH)",
+        "value": "18",
+        "unit": "ng/mL",
+        "reference": "30 - 100",
+        "lab_flag": null,
+        "what_it_measures": "শরীরে জমা Vitamin D-এর পরিমাণ দেখায়।",
+        "lines": [
+          14
+        ]
+      },
+      {
+        "name": "hs-CRP",
+        "simple_name": "hs-CRP",
+        "value": "1.4",
+        "unit": "mg/L",
+        "reference": null,
+        "lab_flag": null,
+        "what_it_measures": "শরীরে প্রদাহ বোঝায় এমন প্রোটিনের পরিমাণ দেখায়।",
+        "lines": [
+          15
+        ]
+      }
+    ],
+    "findings": [],
+    "words": [
+      {
+        "term": "HbA1c",
+        "meaning": "গত কয়েক মাসের গড় সুগার দেখানোর পরীক্ষা।"
+      },
+      {
+        "term": "prediabetes",
+        "meaning": "সুগার সাধারণের চেয়ে বেশি, কিন্তু ডায়াবেটিস বলার মতো নয়, এমন অবস্থা।"
+      },
+      {
+        "term": "LDL",
+        "meaning": "রক্তনালিতে জমতে পারে এমন কোলেস্টেরল।"
+      },
+      {
+        "term": "Triglycerides",
+        "meaning": "রক্তে এক ধরনের চর্বি।"
+      },
+      {
+        "term": "TSH",
+        "meaning": "থাইরয়েডকে কাজ করার সংকেত দেয় এমন হরমোন।"
+      },
+      {
+        "term": "creatinine",
+        "meaning": "পেশি থেকে তৈরি বর্জ্য, যা কিডনি বের করে দেয়।"
+      },
+      {
+        "term": "hs-CRP",
+        "meaning": "শরীরে প্রদাহ বোঝায় এমন প্রোটিন, যা খুব অল্প পরিমাণেও মাপা যায়।"
+      }
+    ],
+    "doctor_questions": [
+      {
+        "text": "আমার HbA1c 6.1 %, এর মানে আমার জন্য কী?",
+        "lines": [
+          7,
+          17
+        ]
+      },
+      {
+        "text": "কোলেস্টেরল ও Triglycerides নিয়ে এরপর কী দেখা দরকার?",
+        "lines": [
+          8,
+          9,
+          11
+        ]
+      },
+      {
+        "text": "Vitamin D কম হওয়ার কারণ কী হতে পারে?",
+        "lines": [
+          14
+        ]
+      },
+      {
+        "text": "hs-CRP-এর সীমা ছাপা নেই। 1.4 mg/L মানে কী?",
+        "lines": [
+          15
+        ]
+      }
+    ],
+    "suggested_questions": [
+      "খালি পেটে আমার সুগার কত?",
+      "আমার Vitamin D কি কম?",
+      "prediabetes মানে কী?"
+    ]
+  },
+  "answers": {
+    "খালি পেটে আমার সুগার কত?": {
+      "status": "answered",
+      "text": "খালি পেটে আপনার সুগার 118 mg/dL।",
+      "lines": [
+        6
+      ]
+    },
+    "আমার Vitamin D কি কম?": {
+      "status": "answered",
+      "text": "হ্যাঁ, Vitamin D 18 ng/mL। ছাপা সীমা 30 - 100 ng/mL, তার চেয়ে কম।",
+      "lines": [
+        14
+      ]
+    },
+    "prediabetes মানে কী?": {
+      "status": "word_meaning",
+      "text": "Prediabetes মানে সুগার সাধারণের চেয়ে বেশি, কিন্তু ডায়াবেটিস বলার মতো নয়, এমন অবস্থা।",
+      "lines": [
+        17
+      ]
+    }
+  }
+}

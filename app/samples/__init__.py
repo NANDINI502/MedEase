@@ -6,18 +6,30 @@ from app.extract import to_lines
 
 FOLDER = Path(__file__).parent
 SAVED = FOLDER / "saved"
+EARLIER = FOLDER / "earlier"
 
 NAMES = {
     "blood_test": "Blood test",
     "chest_xray": "Chest X-ray",
     "metabolic_panel": "Sugar, cholesterol and thyroid",
+    "prescription": "Prescription",
 }
+
+
+def read(path: Path) -> str | None:
+    return path.read_text(encoding="utf-8") if path.exists() else None
 
 
 @cache
 def all_samples() -> list[dict]:
+    """The sample reports, each with an older report of the same person where there is one."""
     return [
-        {"id": key, "name": name, "text": (FOLDER / f"{key}.txt").read_text(encoding="utf-8")}
+        {
+            "id": key,
+            "name": name,
+            "text": read(FOLDER / f"{key}.txt"),
+            "earlier": read(EARLIER / f"{key}.txt"),
+        }
         for key, name in NAMES.items()
     ]
 

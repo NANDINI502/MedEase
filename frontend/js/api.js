@@ -52,6 +52,7 @@ const post = (path, body) =>
 
 export const getSamples = () => request("/api/samples", {});
 export const analyze = (text, language) => post("/api/analyze", { text, language });
+export const compare = (before, now) => post("/api/compare", { before, now });
 export const ask = (body) => post("/api/ask", body);
 
 export function extract(file) {

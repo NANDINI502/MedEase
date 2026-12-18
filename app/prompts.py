@@ -66,7 +66,7 @@ Choose one status:
 - needs_doctor: it asks for a diagnosis, treatment, medicine, dose or outlook. Say what
   the report states about it, and that their doctor has to decide.
 
-Cite the lines you used. Every number you write must be in a cited line.
+Cite the lines you used in `lines`, and never write line numbers in the text. Every number you write must be in a cited line.
 Keep every "no", "possible", "likely" and "suggestive of" from the report. Never turn
 them into a certainty, and never say that a condition is confirmed or ruled out.
 Keep the report's own phrase for how serious something is: "benign in appearance" is not
@@ -90,6 +90,9 @@ LANGUAGE_RULES = {
         "Everyday Hindi in Roman script mixed with common English words, "
         "as people text in India. Keep test names as printed."
     ),
+    "mr": "Simple everyday Marathi in Devanagari script. Keep test names as printed.",
+    "ta": "Simple everyday Tamil in Tamil script. Keep test names as printed.",
+    "bn": "Simple everyday Bengali in Bengali script. Keep test names as printed.",
 }
 
 # The report is in English, so the request to write in another language is repeated after it.
@@ -97,14 +100,34 @@ LANGUAGE_REMINDERS = {
     "hi": (
         "अब जवाब हिन्दी में लिखें। title, key_points, findings, what_it_measures, meaning और सभी "
         "सवाल देवनागरी में आसान हिन्दी के वाक्य हों। नाम, संख्याएँ और इकाइयाँ रिपोर्ट जैसी रहें। "
-        "हर what_it_measures ऐसा वाक्य हो: 'यह खून में शुगर की मात्रा बताता है।'"
+        "रिपोर्ट के अंग्रेज़ी वाक्य कॉपी न करें, उनका मतलब हिन्दी में लिखें। "
+        "हर what_it_measures उसी जाँच के बारे में एक अलग वाक्य हो।"
     ),
     "hinglish": (
         "Ab Hinglish mein likhiye: title, key_points, findings, what_it_measures, meaning aur "
         "saare questions Roman script wali aasaan Hindi mein hon, English sentences nahi. "
         "Test ke naam, numbers aur units report jaise hi rahein. "
-        "Example: 'Aapki report mein nodule dikha hai.' English sentence mat likhiye. "
-        "Har what_it_measures aisa sentence ho: 'Yeh khoon mein sugar ki matra batata hai.'"
+        "Report ke English sentences copy mat kijiye, unka matlab Hinglish mein likhiye. "
+        "Har what_it_measures usi test ke baare mein ek alag sentence ho."
+    ),
+    "mr": (
+        "आता उत्तर मराठीत लिहा. title, key_points, findings, what_it_measures, meaning आणि सर्व "
+        "प्रश्न देवनागरीत सोप्या मराठी वाक्यांत असावेत, हिंदीत नाही. नावे, आकडे आणि एकके रिपोर्टप्रमाणेच ठेवा. "
+        "रिपोर्टमधील इंग्रजी वाक्ये कॉपी करू नका, त्यांचा अर्थ मराठीत लिहा. "
+        "प्रत्येक what_it_measures त्याच तपासणीबद्दल वेगळे वाक्य असावे."
+    ),
+    "ta": (
+        "இப்போது பதிலைத் தமிழில் எழுதவும். title, key_points, findings, what_it_measures, meaning மற்றும் "
+        "எல்லாக் கேள்விகளும் எளிய தமிழ் வாக்கியங்களாக இருக்க வேண்டும். பெயர்கள், எண்கள், அலகுகள் "
+        "அறிக்கையில் உள்ளபடியே இருக்கட்டும். "
+        "அறிக்கையின் ஆங்கில வாக்கியங்களை நகலெடுக்க வேண்டாம், அவற்றின் பொருளைத் தமிழில் எழுதவும். "
+        "ஒவ்வொரு what_it_measures அந்தந்தப் பரிசோதனையைப் பற்றிய தனி வாக்கியமாக இருக்க வேண்டும்."
+    ),
+    "bn": (
+        "এখন উত্তর বাংলায় লিখুন। title, key_points, findings, what_it_measures, meaning এবং সব প্রশ্ন "
+        "সহজ বাংলা বাক্যে হবে। নাম, সংখ্যা ও একক রিপোর্টের মতোই থাকবে। সংখ্যা 0-9 অঙ্কে লিখুন। "
+        "রিপোর্টের ইংরেজি বাক্য কপি করবেন না, তার মানে বাংলায় লিখুন। "
+        "প্রতিটি what_it_measures সেই পরীক্ষা নিয়ে আলাদা বাক্য হবে।"
     ),
 }
 
@@ -112,6 +135,9 @@ NOT_IN_REPORT = {
     "en": "The report does not say this. You could ask your doctor or the lab.",
     "hi": "रिपोर्ट में यह नहीं लिखा है। आप अपने डॉक्टर या लैब से पूछ सकते हैं।",
     "hinglish": "Report mein yeh nahi likha hai. Aap apne doctor ya lab se pooch sakte hain.",
+    "mr": "रिपोर्टमध्ये हे लिहिलेले नाही. तुम्ही तुमच्या डॉक्टरांना किंवा लॅबला विचारू शकता.",
+    "ta": "அறிக்கையில் இது எழுதப்படவில்லை. உங்கள் மருத்துவரிடம் அல்லது ஆய்வகத்தில் கேட்கலாம்.",
+    "bn": "রিপোর্টে এটি লেখা নেই। আপনার ডাক্তার বা ল্যাবকে জিজ্ঞাসা করতে পারেন।",
 }
 
 NOT_IN_PART = {
@@ -124,18 +150,36 @@ NOT_IN_PART = {
         "Report ke chune hue hisse mein yeh nahi likha hai. "
         "Aap apne doctor ya lab se pooch sakte hain."
     ),
+    "mr": "रिपोर्टच्या निवडलेल्या भागात हे लिहिलेले नाही. तुम्ही डॉक्टरांना किंवा लॅबला विचारू शकता.",
+    "ta": "அறிக்கையின் தேர்ந்தெடுத்த பகுதியில் இது இல்லை. உங்கள் மருத்துவரிடம் அல்லது ஆய்வகத்தில் கேட்கலாம்.",
+    "bn": "রিপোর্টের বেছে নেওয়া অংশে এটি লেখা নেই। আপনার ডাক্তার বা ল্যাবকে জিজ্ঞাসা করতে পারেন।",
 }
 
 UNCONFIRMED = {
     "en": "I could not confirm an answer from the report.",
     "hi": "रिपोर्ट से जवाब की पुष्टि नहीं हो सकी।",
     "hinglish": "Report se jawab confirm nahi ho saka.",
+    "mr": "रिपोर्टवरून उत्तराची खात्री करता आली नाही.",
+    "ta": "அறிக்கையிலிருந்து பதிலை உறுதிசெய்ய முடியவில்லை.",
+    "bn": "রিপোর্ট থেকে উত্তর নিশ্চিত করা যায়নি।",
+}
+
+NO_MEDICINE = {
+    "en": "MedEase cannot suggest medicines, supplements or doses.",
+    "hi": "MedEase दवा, सप्लीमेंट या खुराक नहीं बता सकता।",
+    "hinglish": "MedEase dawa, supplement ya dose nahi bata sakta.",
+    "mr": "MedEase औषध, सप्लिमेंट किंवा डोस सुचवू शकत नाही.",
+    "ta": "MedEase மருந்து, சப்ளிமெண்ட் அல்லது அளவைப் பரிந்துரைக்க முடியாது.",
+    "bn": "MedEase ওষুধ, সাপ্লিমেন্ট বা মাত্রা বলতে পারে না।",
 }
 
 THESE_LINES = {
     "en": "These lines may help.",
     "hi": "ये लाइनें मदद कर सकती हैं।",
     "hinglish": "Yeh lines madad kar sakti hain.",
+    "mr": "या ओळी मदत करू शकतात.",
+    "ta": "இந்த வரிகள் உதவலாம்.",
+    "bn": "এই লাইনগুলো সাহায্য করতে পারে।",
 }
 
 

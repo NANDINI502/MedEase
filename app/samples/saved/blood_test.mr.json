@@ -1,0 +1,248 @@
+{
+  "analysis": {
+    "is_medical_report": true,
+    "title": "Complete Blood Count and Iron Studies",
+    "key_points": [
+      {
+        "text": "तुमच्या लाल रक्तपेशी आकाराने लहान (microcytic) आणि रंगाने फिकट (hypochromic) आहेत.",
+        "lines": [
+          18
+        ]
+      },
+      {
+        "text": "रिपोर्टनुसार हे निष्कर्ष लोहाच्या कमतरतेमुळे होणाऱ्या ॲनिमियाकडे निर्देश करतात.",
+        "lines": [
+          19
+        ]
+      },
+      {
+        "text": "हा रिपोर्ट तुमच्या लक्षणांशी जुळवून पाहण्याचा सल्ला दिला आहे. हे डॉक्टरांनी करायचे आहे.",
+        "lines": [
+          20
+        ]
+      }
+    ],
+    "results": [
+      {
+        "name": "Haemoglobin",
+        "simple_name": "Haemoglobin",
+        "value": "10.2",
+        "unit": "g/dL",
+        "reference": "12.0 - 15.0",
+        "lab_flag": "L",
+        "what_it_measures": "रक्तात ऑक्सिजन वाहून नेणाऱ्या प्रोटीनचे प्रमाण दाखवते.",
+        "lines": [
+          6
+        ]
+      },
+      {
+        "name": "RBC count",
+        "simple_name": "RBC count",
+        "value": "4.4",
+        "unit": "million/uL",
+        "reference": "3.8 - 4.8",
+        "lab_flag": null,
+        "what_it_measures": "रक्तातील लाल रक्तपेशींची संख्या मोजते.",
+        "lines": [
+          7
+        ]
+      },
+      {
+        "name": "Haematocrit (PCV)",
+        "simple_name": "Haematocrit (PCV)",
+        "value": "32",
+        "unit": "%",
+        "reference": "36 - 46",
+        "lab_flag": "L",
+        "what_it_measures": "रक्ताचा किती भाग लाल रक्तपेशींचा आहे ते दाखवते.",
+        "lines": [
+          8
+        ]
+      },
+      {
+        "name": "MCV",
+        "simple_name": "MCV",
+        "value": "72.7",
+        "unit": "fL",
+        "reference": "83 - 101",
+        "lab_flag": "L",
+        "what_it_measures": "लाल रक्तपेशींचा सरासरी आकार दाखवते.",
+        "lines": [
+          9
+        ]
+      },
+      {
+        "name": "MCH",
+        "simple_name": "MCH",
+        "value": "23.2",
+        "unit": "pg",
+        "reference": "27 - 32",
+        "lab_flag": "L",
+        "what_it_measures": "एका लाल रक्तपेशीत सरासरी किती हिमोग्लोबिन आहे ते दाखवते.",
+        "lines": [
+          10
+        ]
+      },
+      {
+        "name": "MCHC",
+        "simple_name": "MCHC",
+        "value": "31.9",
+        "unit": "g/dL",
+        "reference": "31.5 - 34.5",
+        "lab_flag": null,
+        "what_it_measures": "लाल रक्तपेशींमधील हिमोग्लोबिनची घनता दाखवते.",
+        "lines": [
+          11
+        ]
+      },
+      {
+        "name": "RDW-CV",
+        "simple_name": "RDW-CV",
+        "value": "16.8",
+        "unit": "%",
+        "reference": "11.6 - 14.0",
+        "lab_flag": "H",
+        "what_it_measures": "लाल रक्तपेशींच्या आकारात किती फरक आहे ते दाखवते.",
+        "lines": [
+          12
+        ]
+      },
+      {
+        "name": "Total WBC count",
+        "simple_name": "Total WBC count",
+        "value": "7,200",
+        "unit": "/uL",
+        "reference": "4,000 - 10,000",
+        "lab_flag": null,
+        "what_it_measures": "रक्तातील पांढऱ्या रक्तपेशींची एकूण संख्या मोजते.",
+        "lines": [
+          13
+        ]
+      },
+      {
+        "name": "Platelet count",
+        "simple_name": "Platelet count",
+        "value": "3,10,000",
+        "unit": "/uL",
+        "reference": "1,50,000 - 4,10,000",
+        "lab_flag": null,
+        "what_it_measures": "रक्त गोठण्यास मदत करणाऱ्या प्लेटलेट्सची संख्या दाखवते.",
+        "lines": [
+          14
+        ]
+      },
+      {
+        "name": "Serum ferritin",
+        "simple_name": "Serum ferritin",
+        "value": "8",
+        "unit": "ng/mL",
+        "reference": "13 - 150",
+        "lab_flag": "L",
+        "what_it_measures": "शरीरातील लोह साठ्याचे प्रमाण (फेरिटिन) मोजते.",
+        "lines": [
+          15
+        ]
+      },
+      {
+        "name": "Vitamin B12",
+        "simple_name": "Vitamin B12",
+        "value": "412",
+        "unit": "pg/mL",
+        "reference": "197 - 771",
+        "lab_flag": null,
+        "what_it_measures": "रक्तातील Vitamin B12 चे प्रमाण दाखवते.",
+        "lines": [
+          16
+        ]
+      }
+    ],
+    "findings": [],
+    "words": [
+      {
+        "term": "microcytic",
+        "meaning": "लाल रक्तपेशींचा आकार सामान्यापेक्षा लहान असणे."
+      },
+      {
+        "term": "hypochromic",
+        "meaning": "लाल रक्तपेशींचा रंग फिकट असणे, म्हणजे त्यात हिमोग्लोबिन कमी असणे."
+      },
+      {
+        "term": "ferritin",
+        "meaning": "शरीरात लोह साठवून ठेवणारे प्रोटीन."
+      },
+      {
+        "term": "anaemia",
+        "meaning": "रक्तात हिमोग्लोबिन किंवा लाल रक्तपेशी कमी असणे."
+      },
+      {
+        "term": "haemoglobin",
+        "meaning": "रक्तातील ऑक्सिजन वाहून नेणारे प्रोटीन."
+      },
+      {
+        "term": "MCV",
+        "meaning": "लाल रक्तपेशींचा सरासरी आकार."
+      },
+      {
+        "term": "RDW-CV",
+        "meaning": "लाल रक्तपेशींच्या आकारातील फरक, टक्क्यांमध्ये."
+      },
+      {
+        "term": "iron deficiency",
+        "meaning": "शरीरात लोहाची कमतरता, जी अॅनिमियाचे कारण बनते."
+      }
+    ],
+    "doctor_questions": [
+      {
+        "text": "माझे Haemoglobin 10.2 g/dL आहे. ते कमी असण्याचे कारण काय असू शकते?",
+        "lines": [
+          6
+        ]
+      },
+      {
+        "text": "Serum ferritin 8 ng/mL असण्याचा अर्थ काय?",
+        "lines": [
+          15
+        ]
+      },
+      {
+        "text": "RDW-CV 16.8 % जास्त असणे काय सांगते?",
+        "lines": [
+          12
+        ]
+      },
+      {
+        "text": "MCV आणि MCH दोन्ही कमी असण्याचा अर्थ काय?",
+        "lines": [
+          9,
+          10
+        ]
+      },
+      {
+        "text": "माझी कोणती लक्षणे या रिपोर्टशी जुळवून पाहायला हवीत?",
+        "lines": [
+          20
+        ]
+      }
+    ],
+    "suggested_questions": [
+      "तुमचा Haemoglobin किती आहे?",
+      "फेरिटिनची पातळी काय आहे?"
+    ]
+  },
+  "answers": {
+    "तुमचा Haemoglobin किती आहे?": {
+      "status": "answered",
+      "text": "तुमचा Haemoglobin 10.2 g/dL आहे.",
+      "lines": [
+        6
+      ]
+    },
+    "फेरिटिनची पातळी काय आहे?": {
+      "status": "answered",
+      "text": "फेरिटिनची पातळी 8 ng/mL आहे.",
+      "lines": [
+        15
+      ]
+    }
+  }
+}

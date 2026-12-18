@@ -1,0 +1,14 @@
+SYNTHETIC REPORT - NOT A REAL PATIENT
+Demo Diagnostics, Pune
+Name: Asha Verma (fictional)   Age/Sex: 34 / F
+Complete Blood Count and Iron Studies
+Test   Result   Unit   Reference range   Flag
+Hb   9.1   g/dL   12.0 - 15.0   L
+RBC count   4.1   million/uL   3.8 - 4.8
+PCV   29.5   %   36 - 46   L
+MCV   74.0   fL   83 - 101   L
+MCH   22.0   pg   27 - 32   L
+MCHC   31.2   g/dL   31.5 - 34.5   L
+Total WBC count   7,900   /uL   4,000 - 10,000
+Platelet count   3,42,000   /uL   1,50,000 - 4,10,000
+Serum ferritin   5   ng/mL   13 - 150   L

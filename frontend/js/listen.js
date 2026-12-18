@@ -1,5 +1,5 @@
-import { h } from "./dom.js";
-import { t } from "./i18n.js";
+import { $, h } from "./dom.js";
+import { LANGUAGES, t } from "./i18n.js";
 
 const synth = window.speechSynthesis;
 let playing = null;
@@ -7,7 +7,7 @@ let playing = null;
 let turn = 0;
 
 function voiceFor(language) {
-  const wanted = language === "hi" ? "hi-IN" : "en-IN";
+  const wanted = LANGUAGES[language].reads;
   const voices = synth?.getVoices() ?? [];
   const tag = (voice) => voice.lang.replace("_", "-").toLowerCase();
   return (
@@ -26,8 +26,14 @@ export function stopSpeaking() {
 
 /** A button that reads the text of one section, hidden while no voice can read it. */
 export function listenButton(language, texts) {
-  const button = h("button", { type: "button", class: "button quiet listen", hidden: !voiceFor(language) }, t("listen"));
-  button.reset = () => (button.textContent = t("listen"));
+  const button = h("button", { type: "button", class: "listen", hidden: !voiceFor(language) }, $("#speaker").content.cloneNode(true));
+  const label = (key) => {
+    button.setAttribute("aria-label", t(key));
+    button.title = t(key);
+    button.setAttribute("aria-pressed", String(key === "stop"));
+  };
+  button.reset = () => label("listen");
+  button.reset();
   button.addEventListener("click", () => {
     const wasPlaying = playing === button;
     stopSpeaking();
@@ -37,7 +43,7 @@ export function listenButton(language, texts) {
     const current = turn;
     const finish = () => current === turn && stopSpeaking();
     playing = button;
-    button.textContent = t("stop");
+    label("stop");
     // One sentence at a time: Chrome cuts off a single long speech part-way through.
     texts.forEach((text, index) => {
       const speech = new SpeechSynthesisUtterance(text);
