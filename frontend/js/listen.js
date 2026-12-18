@@ -3,6 +3,8 @@ import { t } from "./i18n.js";
 
 const synth = window.speechSynthesis;
 let playing = null;
+// Browsers report the end of cancelled speech late, so each press gets its own number.
+let turn = 0;
 
 function voiceFor(language) {
   const wanted = language === "hi" ? "hi-IN" : "en-IN";
@@ -15,9 +17,11 @@ function voiceFor(language) {
 }
 
 export function stopSpeaking() {
-  synth?.cancel();
-  playing?.reset();
+  const button = playing;
   playing = null;
+  turn += 1;
+  synth?.cancel();
+  button?.reset();
 }
 
 /** A button that reads the text of one section, hidden while no voice can read it. */
@@ -28,14 +32,26 @@ export function listenButton(language, texts) {
     const wasPlaying = playing === button;
     stopSpeaking();
     if (wasPlaying) return;
-    const speech = new SpeechSynthesisUtterance(texts.join(" "));
-    speech.voice = voiceFor(language);
-    speech.lang = speech.voice.lang;
-    speech.onend = () => playing === button && stopSpeaking();
+    const voice = voiceFor(language);
+    if (!voice) return;
+    const current = turn;
+    const finish = () => current === turn && stopSpeaking();
     playing = button;
     button.textContent = t("stop");
-    synth.speak(speech);
+    // One sentence at a time: Chrome cuts off a single long speech part-way through.
+    texts.forEach((text, index) => {
+      const speech = new SpeechSynthesisUtterance(text);
+      speech.voice = voice;
+      speech.lang = voice.lang;
+      speech.onerror = finish;
+      if (index === texts.length - 1) speech.onend = finish;
+      synth.speak(speech);
+    });
   });
-  synth?.addEventListener("voiceschanged", () => (button.hidden = !voiceFor(language)));
+  button.showIfReadable = () => (button.hidden = !voiceFor(language));
   return button;
 }
+
+synth?.addEventListener("voiceschanged", () => {
+  for (const button of document.querySelectorAll(".listen")) button.showIfReadable();
+});

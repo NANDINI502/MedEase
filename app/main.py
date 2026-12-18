@@ -74,7 +74,7 @@ def extract_file(file: UploadFile):
     lines = extract.to_lines(text)
     if not lines and not is_pdf:
         return error("empty")
-    return {"lines": lines, "text": text, "pages": pages, "scanned": not lines}
+    return {"lines": lines, "text": text, "pages": pages, "scanned": is_pdf and extract.only_stamps(lines)}
 
 
 @app.post("/api/analyze")

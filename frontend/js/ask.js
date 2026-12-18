@@ -1,7 +1,7 @@
 import * as api from "./api.js";
-import { $, h } from "./dom.js";
+import { jump } from "./cite.js";
+import { $, h, reducedMotion } from "./dom.js";
 import { HTML_LANG, language, t } from "./i18n.js";
-import { highlight } from "./report.js";
 import { problemBox } from "./problem.js";
 
 let report = null;
@@ -14,13 +14,6 @@ export function setUrgentPattern(pattern) {
   urgentPattern = new RegExp(pattern, "i");
 }
 
-function setOpen(open) {
-  $("#ask").classList.toggle("open", open);
-  const toggle = $("#ask-toggle");
-  toggle.setAttribute("aria-expanded", String(open));
-  toggle.textContent = t(open ? "hideAnswers" : "showAnswers");
-}
-
 export function startAsking(text, partial) {
   session += 1;
   busy = false;
@@ -29,17 +22,12 @@ export function startAsking(text, partial) {
   $("#thread").replaceChildren();
   $("#question").value = "";
   $("#ask").hidden = false;
-  setOpen(false);
 }
 
 export function stopAsking() {
   session += 1;
   report = null;
   $("#ask").hidden = true;
-}
-
-export function relabelAsk() {
-  setOpen($("#ask").classList.contains("open"));
 }
 
 export function showSuggestions(questions, resultLanguage) {
@@ -50,24 +38,39 @@ export function showSuggestions(questions, resultLanguage) {
   );
 }
 
-const urgentNote = () => h("div", { class: "callout urgent", role: "alert" }, h("p", {}, h("strong", {}, t("urgent"))));
+const urgentNote = () => h("div", { class: "callout", role: "alert" }, h("p", {}, h("strong", {}, t("urgent"))));
 
-function answerNodes(result, lang) {
-  const chips = result.lines.map((n) => {
-    const chip = h(
-      "button",
-      { type: "button", class: "chip", "data-cites": String(n), "aria-pressed": "false" },
-      t("lineN", { n }),
-    );
-    chip.addEventListener("click", () => highlight([n], chip));
-    return chip;
-  });
-  return [
-    result.status === "word_meaning" && h("p", { class: "note" }, t("word_meaning")),
+const waiting = () =>
+  h(
+    "div",
+    { class: "bubble answer" },
+    h("span", { class: "visually-hidden" }, t("checkingAnswer")),
+    h("span", { class: "dots", "aria-hidden": "true" }, h("i"), h("i"), h("i")),
+  );
+
+function answerBubble(result, lang) {
+  const missing = result.status === "not_in_report";
+  return h(
+    "div",
+    { class: `bubble answer${missing || result.status === "unconfirmed" ? " missing" : ""}` },
+    missing && h("p", { class: "hand" }, t("notInReport")),
+    result.status === "word_meaning" && h("p", { class: "small" }, t("word_meaning")),
     h("p", { lang }, result.text),
     result.status === "needs_doctor" && h("p", {}, h("strong", {}, t("needs_doctor"))),
-    chips.length > 0 && h("div", { class: "chips" }, chips),
-  ].filter(Boolean);
+    result.lines.length > 0 &&
+      h(
+        "div",
+        { class: "from" },
+        result.lines.map((n) => h("button", { type: "button", onclick: () => jump([n]) }, t("fromLine", { n }))),
+      ),
+  );
+}
+
+/** Scroll only the chat log, so the page itself never jumps. */
+function follow(node) {
+  const log = $("#thread");
+  const top = log.scrollTop + node.getBoundingClientRect().top - log.getBoundingClientRect().top - 12;
+  log.scrollTo({ top, behavior: reducedMotion() ? "auto" : "smooth" });
 }
 
 async function submit(question) {
@@ -76,14 +79,12 @@ async function submit(question) {
   busy = true;
   const asked = session;
   const answerLanguage = language();
-  const lang = HTML_LANG[answerLanguage];
-  const urgent = urgentPattern?.test(question.replace(/\s+/g, " "));
-  const body = h("div", {}, h("p", { class: "status" }, t("checkingAnswer")));
-  const turn = h("div", { class: "turn" }, h("p", { class: "asked" }, question), urgent && urgentNote(), body);
+  const urgent = urgentPattern?.test(question.replace(/[‘’]/g, "'").replace(/\s+/g, " "));
+  const reply = waiting();
+  const turn = h("div", { class: "turn" }, h("p", { class: "bubble asked" }, question), urgent && urgentNote(), reply);
   $("#thread").append(turn);
   $("#question").value = "";
-  setOpen(true);
-  turn.scrollIntoView({ block: "nearest" });
+  follow(turn);
 
   const result = await api.ask({
     text: report.text,
@@ -94,32 +95,28 @@ async function submit(question) {
   });
   if (asked !== session) return;
   busy = false;
-  if (result.urgent && !urgent) turn.insertBefore(urgentNote(), body);
+  if (result.urgent && !urgent) turn.insertBefore(urgentNote(), reply);
 
   if (result.error) {
-    $("#question").value = question;
+    $("#question").value ||= question;
     const code = result.error === "failed" ? "ask_failed" : result.error;
-    body.replaceChildren(
+    reply.replaceWith(
       problemBox(code, result.retry_after, () => {
+        if (busy) return;
         turn.remove();
         submit(question);
       }),
     );
   } else {
     history.push({ question, answer: result.text.slice(0, 1500) });
-    body.replaceChildren(...answerNodes(result, lang));
+    reply.replaceWith(answerBubble(result, HTML_LANG[answerLanguage]));
   }
-  turn.scrollIntoView({ block: "nearest" });
+  follow(turn);
 }
 
 export function setUpAsk() {
   $("#ask-form").addEventListener("submit", (event) => {
     event.preventDefault();
     submit($("#question").value);
-  });
-  $("#ask-toggle").addEventListener("click", () => setOpen(!$("#ask").classList.contains("open")));
-  $("#question").addEventListener("focus", () => setOpen(true));
-  $("#ask").addEventListener("keydown", (event) => {
-    if (event.key === "Escape") setOpen(false);
   });
 }

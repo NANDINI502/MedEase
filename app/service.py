@@ -83,6 +83,8 @@ def settle_answer(answer: Answer, lines: list[str], request: AskRequest) -> dict
     status, text = answer.status, answer.text
     if answer_problems(answer, lines):
         status, text = "unconfirmed", prompts.UNCONFIRMED[request.language]
+        if cited:
+            text += f" {prompts.THESE_LINES[request.language]}"
     elif status == "word_meaning":
         in_report, cited = word_in_report(request.question, cited, lines)
         status = status if in_report else "not_in_report"

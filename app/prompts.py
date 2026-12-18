@@ -127,9 +127,15 @@ NOT_IN_PART = {
 }
 
 UNCONFIRMED = {
-    "en": "I could not confirm an answer from the report. These lines may help.",
-    "hi": "रिपोर्ट से जवाब की पुष्टि नहीं हो सकी। ये लाइनें मदद कर सकती हैं।",
-    "hinglish": "Report se jawab confirm nahi ho saka. Yeh lines madad kar sakti hain.",
+    "en": "I could not confirm an answer from the report.",
+    "hi": "रिपोर्ट से जवाब की पुष्टि नहीं हो सकी।",
+    "hinglish": "Report se jawab confirm nahi ho saka.",
+}
+
+THESE_LINES = {
+    "en": "These lines may help.",
+    "hi": "ये लाइनें मदद कर सकती हैं।",
+    "hinglish": "Yeh lines madad kar sakti hain.",
 }
 
 

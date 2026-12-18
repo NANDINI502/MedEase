@@ -14,6 +14,14 @@ if not log.handlers:
 
 Model = TypeVar("Model", bound=BaseModel)
 
+# Replies that were cut short or malformed, or a model that is down or withdrawn.
+RETRY_ON_FALLBACK = (
+    ValidationError,
+    openai.BadRequestError,
+    openai.NotFoundError,
+    openai.InternalServerError,
+)
+
 
 class LLMError(Exception):
     def __init__(self, code: str, retry_after: int | None = None):
@@ -32,9 +40,10 @@ def client() -> openai.OpenAI:
 
 
 def call(system: str, user: str, schema: type[Model], max_tokens: int) -> Model:
-    """Ask the model for one object of `schema`, trying the fallback model on a rate limit."""
+    """Ask the model for one object of `schema`, trying the fallback model when the first cannot reply."""
     api = client()
     limited: list[openai.RateLimitError] = []
+    failure: Exception | None = None
     for model in dict.fromkeys(filter(None, [config.LLM_MODEL, config.LLM_FALLBACK_MODEL])):
         try:
             return _request(api, model, system, user, schema, max_tokens)
@@ -42,7 +51,12 @@ def call(system: str, user: str, schema: type[Model], max_tokens: int) -> Model:
             limited.append(error)
         except (openai.OpenAIError, ValidationError) as error:
             log.warning("llm failure: %s %s", type(error).__name__, getattr(error, "code", ""))
-            raise LLMError("failed") from error
+            failure = error
+            # A slow or unreachable service, or a bad key, will not be better on a second try.
+            if not isinstance(error, RETRY_ON_FALLBACK):
+                break
+    if failure:
+        raise LLMError("failed") from failure
     raise _limit_error(limited)
 
 

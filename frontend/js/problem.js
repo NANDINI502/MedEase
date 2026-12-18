@@ -14,7 +14,7 @@ export function problemBox(code, retryAfter, retry, ...extra) {
   }
   let left = retryAfter ?? 60;
   const tick = () => {
-    message.textContent = t("error_rate_limit", { n: left });
+    message.textContent = left > 0 ? t("error_rate_limit", { n: left }) : t("error_rate_over");
     if (again) again.disabled = left > 0;
     if (left > 0) {
       left -= 1;

@@ -13,6 +13,12 @@ export function h(tag, props = {}, ...children) {
   return node;
 }
 
+/** Set CSS variables. The security policy blocks style attributes, so this uses the style object. */
+export function vars(node, values) {
+  for (const [name, value] of Object.entries(values)) node.style.setProperty(`--${name}`, value);
+  return node;
+}
+
 export function toLines(text) {
   return text
     .split(/\r\n|[\r\n\f]/)
@@ -21,3 +27,12 @@ export function toLines(text) {
 }
 
 export const reducedMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+let hideToast;
+export function toast(message) {
+  const node = $("#toast");
+  node.textContent = message;
+  node.classList.add("on");
+  clearTimeout(hideToast);
+  hideToast = setTimeout(() => node.classList.remove("on"), 2200);
+}

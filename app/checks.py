@@ -6,16 +6,39 @@ from app.schemas import Cited, ReportAnalysis, Result
 
 NUMBER = r"\d+(?:,\d+)*(?:\.\d+)?"
 RANGE = re.compile(rf"\(?\s*({NUMBER})\s*(?:-|to)\s*({NUMBER})\s*\)?", re.IGNORECASE)
-LIMIT = re.compile(rf"\(?\s*(<=|>=|<|>|≤|≥)\s*({NUMBER})\s*\)?")
+LIMIT_WORDS = {
+    "≤": "<=",
+    "≥": ">=",
+    "upto": "<=",
+    "up to": "<=",
+    "less than": "<",
+    "below": "<",
+    "more than": ">",
+    "greater than": ">",
+    "above": ">",
+}
+LIMIT = re.compile(
+    rf"\(?\s*(<=|>=|<|>|{'|'.join(LIMIT_WORDS)})\s*({NUMBER})\s*\)?", re.IGNORECASE
+)
 RANGE_IN_LINE = re.compile(
-    rf"(?<![\w./-])(?<!\d,){NUMBER}\s*-\s*{NUMBER}(?![\w/-]|\.\d|,\d)|(?:<=|>=|<|>|≤|≥)\s*{NUMBER}"
+    rf"(?<![\w./-])(?<!\d,){NUMBER}\s*(?:-|to)\s*{NUMBER}(?![\w/-]|\.\d|,\d)"
+    rf"|(?:<=|>=|<|>|≤|≥|\b(?:up ?to|less than|more than|greater than))\s*{NUMBER}",
+    re.IGNORECASE,
 )
 # Digits that belong to a name (B12, HbA1c, CA-125, 25-OH) are not numbers.
 NUMBER_IN_TEXT = re.compile(rf"(?<![A-Za-z\d.,])(?<![A-Za-z]-){NUMBER}(?!\d|-[A-Z])")
 EXPLAINED_SECTION = re.compile(
-    r"^(findings?|impression|comments?|conclusion|advice|advised)\b\s*(:|$)", re.IGNORECASE
+    r"^(findings?|impression|opinion|remarks?|comments?|conclusion|advice|advised)\b\s*(:|$)", re.IGNORECASE
 )
-OTHER_HEADING = re.compile(r"^[A-Z][A-Za-z /()&-]{0,30}:")
+# "Liver: enlarged" is a finding, so only these headings end an explained section.
+OTHER_SECTION = re.compile(
+    r"^(?:end of report|(?:patient|name|age|sex|gender|date|ref|referred|dr|doctor|signed|signature|"
+    r"reported|verified|checked|authori[sz]ed|printed|clinical history|history|examination|"
+    r"technique|procedure|indication|sample|specimen|disclaimer)\b[^:]{0,30}:)",
+    re.IGNORECASE,
+)
+# Words shared by many test names, which do not show that a name belongs to a row.
+COMMON_NAME_WORDS = set("total count serum plasma blood level test free ratio absolute".split())
 
 DIRECTIONS = {
     "above": re.compile(r"\b(high|higher|above|raised|elevated|upar|zyada|jyada)\b|ऊपर|ज़्यादा|ज्यादा|अधिक"),
@@ -30,8 +53,9 @@ NEGATION = re.compile(r"\b(no|not|nil|without|non)\b[\s-]*(?:[\w/]+[\s-]+){0,3}$
 SYMPTOMS = re.compile(
     "|".join(
         [
-            r"chest (?:pain|hurts?|pressure|tightness)",
-            r"(?:trouble|difficulty|hard to|cannot|can't|cant) (?:in )?breath",
+            r"chest (?:is )?(?:pain|hurt|pressure|tight)",
+            r"(?:pain|pressure|tightness) in (?:my |the )?chest",
+            r"(?:trouble|difficulty|hard to|unable to|cannot|can't|cant) (?:in )?breath",
             r"short(?:ness)? of breath",
             r"\bfaint(?:ed|ing)?\b",
             r"passed? out",
@@ -41,14 +65,14 @@ SYMPTOMS = re.compile(
             r"suicid",
             r"end(?:ing)? my life",
             r"want to die",
-            r"(?:seene|sine|chhati|chati) (?:mein|me) (?:bahut )?(?:dard|jalan)",
+            r"(?:seene|sine|chhati|chati|chest) (?:mein|me) (?:(?:bahut|tez|tej) )*(?:dard|jalan)",
             r"saans (?:lene )?(?:mein |me )?(?:takleef|dikkat|problem|nahi|nahin|phool)",
             r"\bbehosh",
             r"(?:bahut|zyada|jyada) (?:khoon|bleeding)",
             r"khud ?ko (?:nuksaan|hurt|chot|maar)",
             r"(?:mar|marr) (?:jaana|jana) (?:chahta|chahti|chah)",
             r"aatmahatya|atmahatya|khudkushi",
-            r"(?:सीने|छाती) में (?:बहुत |तेज़ |तेज )?(?:दर्द|जलन)",
+            r"(?:सीने|छाती) में (?:बहुत |तेज़ |तेज )*(?:दर्द|जलन)",
             r"(?:सांस|साँस) (?:लेने )?(?:में )?(?:तकलीफ|तकलीफ़|दिक्कत|नहीं|फूल)",
             r"बेहोश",
             r"(?:बहुत|ज़्यादा|ज्यादा) (?:खून|ख़ून)",
@@ -67,6 +91,7 @@ def normalise(text: str) -> str:
         for char in text
     )
     text = re.sub(r"[\u2010-\u2015\u2212]", "-", text)
+    text = re.sub(r"[\u2018\u2019]", "'", text)
     return re.sub(r"\s+", " ", text).strip()
 
 
@@ -77,23 +102,27 @@ def to_number(text: str) -> Decimal | None:
     return Decimal(text.replace(",", ""))
 
 
-def parse_range(reference: str) -> tuple[Decimal | None, Decimal | None, str] | None:
+def parse_range(
+    reference: str, unit: str | None = None
+) -> tuple[Decimal | None, Decimal | None, str] | None:
     text = normalise(reference)
+    if unit:
+        text = text.removesuffix(normalise(unit)).strip()
     if match := RANGE.fullmatch(text):
         low, high = to_number(match[1]), to_number(match[2])
         return (low, high, "between") if low < high else None
     if match := LIMIT.fullmatch(text):
-        operator = {"≤": "<=", "≥": ">="}.get(match[1], match[1])
+        operator = LIMIT_WORDS.get(match[1].lower(), match[1])
         bound = to_number(match[2])
         return (None, bound, operator) if "<" in operator else (bound, None, operator)
     return None
 
 
-def range_status(value: str, reference: str | None) -> str:
+def range_status(value: str, reference: str | None, unit: str | None = None) -> str:
     number = to_number(value)
     if number is None:
         return "text_result"
-    bounds = parse_range(reference) if reference else None
+    bounds = parse_range(reference, unit) if reference else None
     if bounds is None:
         return "no_range"
     low, high, operator = bounds
@@ -135,9 +164,13 @@ def valid_lines(numbers: list[int], lines: list[str]) -> list[int]:
     return sorted({number for number in numbers if 1 <= number <= len(lines)})
 
 
+def compact(text: str) -> str:
+    return re.sub(r"\s*-\s*", "-", normalise(text)).lower()
+
+
 def appears(token: str, line: str) -> bool:
     """Whole-token match, so that 4 is not found inside 4.4."""
-    token, line = (re.sub(r"\s*-\s*", "-", normalise(part)).lower() for part in (token, line))
+    token, line = compact(token), compact(line)
     if not token:
         return False
     before = after = ""
@@ -152,16 +185,30 @@ def appears(token: str, line: str) -> bool:
     return re.search(before + re.escape(token) + after, line) is not None
 
 
+def flag_printed(flag: str, line: str) -> bool:
+    """The L of mg/L and the * of 10*3/uL belong to a unit and are not flags."""
+    return re.search(rf"(?<![A-Za-z/^]){re.escape(normalise(flag))}(?![\w/^])", normalise(line)) is not None
+
+
+def named_in(name: str, text: str) -> bool:
+    words = set(re.findall(r"\w+", normalise(name).lower())) - COMMON_NAME_WORDS
+    return not words or any(appears(word, text) for word in words)
+
+
 def row_line(result: Result, cited: list[int], lines: list[str]) -> int | None:
+    if not named_in(result.name, " ".join(lines[number - 1] for number in cited)):
+        return None
     for number in cited:
         line = lines[number - 1]
-        if not appears(result.value, line):
-            continue
         if result.reference:
-            if appears(result.reference, line):
-                return number
+            if not appears(result.reference, line):
+                continue
+            # A limit of the range must not pass as the measured value.
+            line = compact(line).replace(compact(result.reference), " ", 1)
         # A printed range that the model left out would otherwise show as "no range".
-        elif not RANGE_IN_LINE.search(normalise(line)):
+        elif RANGE_IN_LINE.search(normalise(line)):
+            continue
+        if appears(result.value, line):
             return number
     return None
 
@@ -176,13 +223,14 @@ def checked_results(results: list[Result], lines: list[str]) -> tuple[list[dict]
             continue
         item = result.model_dump()
         item["lines"] = [row] + [number for number in cited if number != row]
-        for field in ("unit", "lab_flag"):
-            if item[field] and not appears(item[field], lines[row - 1]):
-                item[field] = None
+        if item["unit"] and not appears(item["unit"], lines[row - 1]):
+            item["unit"] = None
+        if item["lab_flag"] and not flag_printed(item["lab_flag"], lines[row - 1]):
+            item["lab_flag"] = None
         if unsupported_numbers(item["what_it_measures"], [lines[n - 1] for n in cited]):
             item["what_it_measures"] = ""
-        item["status"] = range_status(item["value"], item["reference"])
-        bounds = parse_range(item["reference"]) if item["reference"] else None
+        item["status"] = range_status(item["value"], item["reference"], item["unit"])
+        bounds = parse_range(item["reference"], item["unit"]) if item["reference"] else None
         low, high = bounds[:2] if bounds else (None, None)
         number = to_number(item["value"])
         item["low"] = None if low is None else float(low)
@@ -234,7 +282,7 @@ def required_lines(lines: list[str]) -> set[int]:
             if text[heading.end() :].strip():
                 required.add(number)
             continue
-        if OTHER_HEADING.match(text):
+        if OTHER_SECTION.match(text):
             in_section = False
         if in_section or RANGE_IN_LINE.search(text):
             required.add(number)

@@ -2,10 +2,15 @@ import io
 import re
 
 from pypdf import PdfReader
-from pypdf.errors import PyPdfError
 
 PAGE_BREAK = "\f"
 HEADING = re.compile(r"^[A-Z][A-Za-z0-9 ,/()&-]{0,40}:")
+
+
+# Scanner apps stamp this text on pages that are otherwise only an image.
+STAMP = re.compile(
+    r"(?:scanned (?:with|by|using|from)\b.*|camscanner|(?:page )?\d+(?: ?(?:of|/) ?\d+)?)", re.IGNORECASE
+)
 
 
 class ExtractError(Exception):
@@ -43,9 +48,13 @@ def from_pdf(data: bytes) -> tuple[str, int]:
         ]
     except ExtractError:
         raise
-    except (PyPdfError, ValueError, KeyError, TypeError, OSError) as error:
+    except Exception as error:  # Damaged files fail inside pypdf in many different ways.
         raise ExtractError("unreadable_file") from error
     return PAGE_BREAK.join(page for page in pages if page), len(pages)
+
+
+def only_stamps(lines: list[str]) -> bool:
+    return all(STAMP.fullmatch(line) for line in lines)
 
 
 def split_parts(text: str, limit: int) -> list[str]:

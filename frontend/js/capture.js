@@ -176,6 +176,7 @@ export async function capture(file, isPdf) {
 
   for (const canvas of canvases) {
     const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/jpeg", 0.9));
+    if (current !== run) return null;
     const url = URL.createObjectURL(blob);
     urls.push(url);
     $("#scan-frame").append(h("img", { src: url, alt: t("yourImage") }));
