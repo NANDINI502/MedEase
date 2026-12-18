@@ -234,8 +234,9 @@ async function readImage(file, isPdf) {
   try {
     const readable = await capture(file, isPdf);
     if (current === fileRun && readable === false) write(undefined, "hard_photo");
-  } catch {
-    if (current === fileRun) write(undefined, isPdf ? "unreadable_file" : "hard_photo");
+  } catch (error) {
+    const code = error.code === "reader_failed" ? error.code : isPdf ? "unreadable_file" : "hard_photo";
+    if (current === fileRun) write(undefined, code);
   }
 }
 

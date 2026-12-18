@@ -55,15 +55,30 @@ async function pdfPages(file) {
   return { canvases, total };
 }
 
-async function read(canvases, progress) {
+/** Start the reader. Its files are large, so a dropped download gets one more try. */
+async function startReader(logger) {
   const { default: Tesseract } = await import(`${VENDOR}/tesseract/tesseract.esm.min.js`);
+  const start = () =>
+    new Promise((resolve, reject) => {
+      // createWorker() never settles when a download fails. Only errorHandler hears about it.
+      Tesseract.createWorker("eng", 1, {
+        workerPath: `${VENDOR}/tesseract/worker.min.js`,
+        corePath: `${VENDOR}/tesseract/core`,
+        langPath: `${VENDOR}/tesseract/lang`,
+        workerBlobURL: false,
+        logger,
+        errorHandler: reject,
+      }).then(resolve, reject);
+    });
+  return start().catch(start);
+}
+
+async function read(canvases, progress) {
   let page = 0;
-  const worker = await Tesseract.createWorker("eng", 1, {
-    workerPath: `${VENDOR}/tesseract/worker.min.js`,
-    corePath: `${VENDOR}/tesseract/core`,
-    langPath: `${VENDOR}/tesseract/lang`,
-    workerBlobURL: false,
-    logger: (event) => event.status === "recognizing text" && progress(page, event.progress),
+  const worker = await startReader(
+    (event) => event.status === "recognizing text" && progress(page, event.progress),
+  ).catch(() => {
+    throw Object.assign(new Error("The reader did not load"), { code: "reader_failed" });
   });
   await worker.setParameters({ preserve_interword_spaces: "1" });
   const read_ = [];
