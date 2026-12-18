@@ -8,7 +8,7 @@ import { showHero } from "./hero.js";
 import { language, LANGUAGES, setLanguage, t } from "./i18n.js";
 import { stopSpeaking } from "./listen.js";
 import { medicineCard } from "./medicines.js";
-import { patientLine, patientName } from "./patient.js";
+import { patientName } from "./patient.js";
 import { buildSheet } from "./print.js";
 import { problemBox } from "./problem.js";
 import { closeNote, labelSheet, setUpSheet, showReport } from "./report.js";
@@ -33,22 +33,9 @@ function showStartProblem(code) {
   if (code) $("#start-message").scrollIntoView({ block: "center" });
 }
 
-function modeOf(data) {
-  if (!data) return "ready";
-  if (data.medicines) return "medicines";
-  return data.saved ? "sample" : "live";
-}
-
 function relabel() {
   const reading = $("#workspace").dataset.state === "reading";
   labelSheet(writing() ? "write" : reading ? "reading" : "ready", state.data?.words?.length > 0);
-  const patient = patientLine(toLines(state.text));
-  const mode = modeOf(state.data);
-  for (const node of document.querySelectorAll(".patient")) node.textContent = patient;
-  for (const node of document.querySelectorAll(".mode")) {
-    node.textContent = t(`mode_${mode}`);
-    node.dataset.mode = mode;
-  }
 }
 
 /** Swap the sheet between the report and a box to write in. */

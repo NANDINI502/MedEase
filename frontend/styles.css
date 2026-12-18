@@ -442,50 +442,6 @@ input:not([type="checkbox"]) {
   }
 }
 
-.meta {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 14px;
-}
-
-.meta .patient {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  opacity: 0.9;
-}
-
-.pill {
-  padding: 3px 12px;
-  border: 1px solid #ffffff40;
-  border-radius: 99px;
-  font-size: 13px;
-  white-space: nowrap;
-}
-
-.pill[data-mode="sample"] {
-  border-style: dashed;
-}
-
-.wide-only {
-  display: none;
-}
-
-.narrow-only {
-  flex-wrap: wrap;
-  margin-top: 18px;
-}
-
-@media (min-width: 700px) {
-  .narrow-only {
-    display: none;
-  }
-  .wide-only {
-    display: flex;
-  }
-}
-
 .language {
   flex: none;
   min-height: 44px;
